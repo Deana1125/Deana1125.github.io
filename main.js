@@ -194,7 +194,6 @@ function choices(box, names, start, pick) {
       const img = new Image();
       img.src = image;
       img.alt = alt;
-      img.loading = "lazy";
       if (demo || code) { const a = link("", demo || code); a.append(img); card.append(a); }
       else card.append(img);
     }
