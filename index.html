@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deana Yang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Deana (Ke) Yang. Electrical engineer, curious about what’s happening underneath AI products and why people choose them.">
+<meta property="og:title" content="Deana Yang">
+<meta property="og:description" content="What’s happening underneath AI products, and why do people choose them?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deana1125.github.io/">
+<link rel="canonical" href="https://deana1125.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a2b'/%3E%3Crect x='13' y='6' width='6' height='20' fill='%23160a06'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero" id="top">
+  <nav aria-label="Main">
+    <a href="#takes">Questions</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1 id="speech">Hi, I’m Deana Yang. I’m an electrical engineer, and I can’t look at an AI product without wondering what’s happening underneath. <span id="tail">This text is writing itself as fast as an 8B model could on a phone.</span></h1>
+  <div class="rig">
+    <div class="pick" role="group" aria-label="Hardware" id="chips"></div>
+    <div class="pick" role="group" aria-label="Model size" id="models"></div>
+    <p class="rate"><b id="rate"></b> <span id="rlabel"></span></p>
+    <details>
+      <summary>Show the math</summary>
+      <p id="math"></p>
+      <p>This is a ceiling for one reader and a dense 4-bit model, with no speculative decoding. Real systems land below it. Capacity counts the weights alone. I assume about 4.5 characters per token.</p>
+      <p>Bandwidth: <a href="https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-product-brief.pdf">Snapdragon 8 Elite Gen 5</a>, 84.8 GB/s, worked out from its 5300 MHz LPDDR5X and an assumed 64-bit bus. <a href="https://www.apple.com/ca/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows">Apple M5 Max</a>, 614 GB/s. <a href="https://www.nvidia.com/en-us/data-center/h100/">NVIDIA H100 SXM</a>, 3.35 TB/s.</p>
+    </details>
+  </div>
+</section>
+
+<main>
+<section id="takes">
+  <h2>Questions I keep coming back to</h2>
+  <div id="list"></div>
+</section>
+
+<section id="work">
+  <div class="exhibit">
+    <div class="pad">
+      <h2>I helped build a museum exhibit about speed</h2>
+      <p>Pick one, and the light crosses the strip in the time it would take to go 50 meters.</p>
+      <div class="pick" role="group" aria-label="Speed" id="speeds"></div>
+    </div>
+    <canvas id="strip" role="img" aria-label="LED strip with a light crossing it at the chosen speed"></canvas>
+    <div class="pad">
+      <p id="snote" aria-live="polite"></p>
+      <p class="fine">The real one was for an engineering design project. It used an RP2040 microcontroller, an addressable LED strip, a small display and a knob, and the project covered firmware, the circuit board and a physical prototype. This is a browser version, and the speeds are approximate.</p>
+    </div>
+  </div>
+
+  <div class="pad grid">
+    <article>
+      <h3>Tool search that runs on a phone</h3>
+      <p>When you ask a phone assistant for something, how does it know which tool to use? I worked on that step in an industry project, with small embedding and reranking models running on Qualcomm hardware. I did fine-tuning, quantization and Android integration, and measured how much accuracy you give up to get an answer faster.</p>
+      <p class="fine">Python, Rust, Kotlin, JNI, Qualcomm QNN. The code isn’t public.</p>
+    </article>
+    <article>
+      <h3>A wearable magnetic field sensor</h3>
+      <p>Strong magnetic fields can interfere with pacemakers and other implanted heart devices. This prototype measures the field around you and warns you when it gets too high. The work included building a fluxgate sensor, the analog circuits to amplify and filter the signal, and FFT analysis.</p>
+      <p class="fine">It’s an experiment. It isn’t a medical device and hasn’t been clinically validated.</p>
+    </article>
+    <article class="mem">
+      <div>
+        <h3>SRAM and digital circuits</h3>
+        <p>I’ve designed SRAM cells and arrays, decoders, flip-flops and high-speed counters in Cadence Virtuoso, including simulation, DRC and LVS.</p>
+        <p>This grid is a tiny memory with 64 bits in it. Click a row to read it, or click a bit to flip it.</p>
+        <p id="read" aria-live="polite"></p>
+      </div>
+      <div class="sram"><div id="addr" role="group" aria-label="Row address"></div><div id="cells" role="group" aria-label="Stored bits"></div></div>
+    </article>
+    <article class="next">
+      <h3>Open source</h3>
+      <div id="repos"></div>
+    </article>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Working on something interesting? I’d like to hear about it</h2>
+  <div class="grid">
+    <p>I’m doing my master’s in Electrical and Computer Engineering at Cornell, and I’ll finish in May 2027. Before that I studied Electronic Science and Technology at Beijing University of Technology. You may also know me as Ke Yang.</p>
+    <p>I like the space between engineering and product. I want to know how something works, and then who needs it, why they would switch, and whether the business makes sense.</p>
+  </div>
+  <ul id="links"></ul>
+  <p class="fine">Deana (Ke) Yang</p>
+</section>
+</main>
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
