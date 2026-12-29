@@ -9,7 +9,17 @@ const SITE = {
 
   // Projects, newest first:
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
-  projects: [],
+  projects: [
+    {
+      name: "Brownout",
+      summary: "How low can the voltage go before an AI loses its mind? Brownout keeps a real language model’s weights in simulated low-voltage memory and turns the voltage down. Protecting half the bits in each weight worked as well as protecting all of them.",
+      stack: "Gemma 3 1B, Python, SystemVerilog, ngspice, SKY130",
+      image: "projects/brownout.png",
+      alt: "The Brownout demo at 0.71 volts. Asked why the sky is blue, the model says the sky is blue because the sky is not blue.",
+      demo: "play/brownout/",
+      code: "https://github.com/Deana1125/brownout"
+    }
+  ],
 
   // Short notes. sources: [label, url]
   takes: [
