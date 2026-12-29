@@ -7,8 +7,8 @@ const SITE = {
     { name: "Email", url: "" } // e.g. "mailto:name@example.com"
   ],
 
-  // Public projects, newest first: { name, summary, stack, url, demo }
-  // summary: lead with the question it answers. Quote only results the repository can reproduce.
+  // Projects, newest first:
+  // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [],
 
   // Short notes. sources: [label, url]

@@ -62,7 +62,10 @@ details p{margin:4px 0 10px;max-width:85ch}
 #cells .on{background:#ffe3d9}
 #cells .on.one{background:var(--hot)}
 #read{font:400 26px/1.2 Gloock,serif;min-height:2.4em}
-.repo+.repo{margin-top:36px}
+.repo{margin-top:clamp(28px,4vw,56px)}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px clamp(32px,6vw,104px);align-items:center}
+.pic img{display:block;width:100%;height:auto}
+.go{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 #contact{background:var(--hot);padding:clamp(64px,8vw,130px) var(--side) 28px}
 #contact h2{max-width:15em}
@@ -72,7 +75,7 @@ details p{margin:4px 0 10px;max-width:85ch}
 
 @media(max-width:1000px){.rig{grid-template-columns:minmax(0,1fr)}.rate{text-align:left}}
 @media(max-width:760px){
-  .take,.grid,.mem{grid-template-columns:minmax(0,1fr)}
+  .take,.grid,.mem,.pic{grid-template-columns:minmax(0,1fr)}
   .pick button{padding:6px 14px}
   #strip{height:110px}
   .hero{min-height:0}

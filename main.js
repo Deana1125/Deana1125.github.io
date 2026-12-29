@@ -182,11 +182,22 @@ function choices(box, names, start, pick) {
     return a;
   };
   if (!SITE.projects.length) $("repos").append(el("p", "I’m working on the first one now. I’ll link it here once you can run it."));
-  for (const p of SITE.projects) {
-    const d = $("repos").appendChild(el("div", "", "repo")), h = d.appendChild(el("h3"));
-    h.append(p.url ? link(p.name, p.url) : p.name);
-    d.append(el("p", p.summary), el("p", p.stack, "fine"));
-    if (p.demo) d.appendChild(el("p")).append(link("Play with it", p.demo));
+  for (const { name, summary, stack, image, alt, demo, code } of SITE.projects) {
+    const card = $("repos").appendChild(el("div", "", image ? "repo pic" : "repo"));
+    const text = card.appendChild(el("div"));
+    text.append(el("h3", name), el("p", summary));
+    if (stack) text.append(el("p", stack, "fine"));
+    const go = text.appendChild(el("p", "", "go"));
+    if (demo) go.append(link("Try it", demo));
+    if (code) go.append(link("See the code", code));
+    if (image) {
+      const img = new Image();
+      img.src = image;
+      img.alt = alt;
+      img.loading = "lazy";
+      if (demo || code) { const a = link("", demo || code); a.append(img); card.append(a); }
+      else card.append(img);
+    }
   }
   for (const { name, url } of SITE.links.filter(l => l.url)) {
     const li = $("links").appendChild(el("li"));
