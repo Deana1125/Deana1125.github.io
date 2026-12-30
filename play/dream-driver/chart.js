@@ -8,8 +8,8 @@ const el = (tag, attrs = {}, text) => {
 };
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-export function chart(box, series) { // series: [{ name, color, values }], one value a second, starting at zero seconds
-  const n = series[0].values.length - 1, max = Math.ceil(Math.max(...series.flatMap((s) => s.values)) * 5) / 5;
+export function chart(box, series) { // series: [{ name, color, values, low, high }], one value a second, starting at zero seconds. low and high are optional
+  const n = series[0].values.length - 1, max = Math.ceil(Math.max(...series.flatMap((s) => [...s.values, ...s.high ?? []])) * 5) / 5;
   const readout = Object.assign(document.createElement("p"), { className: "readout" });
   const svgBox = document.createElement("div");
   box.replaceChildren(readout, svgBox);
@@ -32,6 +32,8 @@ export function chart(box, series) { // series: [{ name, color, values }], one v
     for (let i = 0; i <= n; i++) svg.append(el("text", { x: x(i), y: h - 10, "text-anchor": "middle" }, i === n ? `${i} s` : i));
     const hair = el("line", { y1: T, y2: h - B, class: "hair" });
     svg.append(hair);
+    for (const s of series) if (s.low) svg.append(el("path", {
+      d: s.high.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("") + s.low.map((v, i) => `L${x(i)} ${y(v)}`).reverse().join("") + "Z", fill: s.color, class: "band" }));
     const dots = series.map((s) => {
       svg.append(el("path", { d: s.values.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join(""), stroke: s.color, class: "line" }));
       return el("circle", { r: 5, fill: s.color, class: "dot" });

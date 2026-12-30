@@ -41,11 +41,26 @@
   <section id="exam">
     <h2>The clearest dream was the worst judge of driving</h2>
     <p>Could you test a driver inside a dream like this? 24 simulated drivers took the same test on the real road and in three dreams. Some of them steer well, some react late or hardly correct. On the real road 61% of the drives left the road within 8 seconds.</p>
-    <p>The dream that learned from careful drivers stays sharp for the whole test, and nobody ever crashed in it. It had almost never seen a car leave the road. Jam its wheel to one side and the car moves about 5% as far as it should after a second, so every driver looks fine.</p>
-    <p>The dreams that had seen bad driving look blurrier. They still missed about two thirds of the crashes, but after 4 seconds they put the drivers in nearly the same order as the real road did.</p>
+    <p>The dream that learned from careful drivers stays sharp for the whole test, and nobody ever crashed in it. Hold its wheel to one side and the car moves 5 to 7% as far as it should after a second, so every driver looks fine.</p>
+    <p>The dreams that had seen bad driving look blurrier. They still missed two thirds or more of the crashes, but after 4 seconds they put the drivers in nearly the same order as the real road did.</p>
     <h3>Cars that left the road</h3>
     <div id="chart"></div>
-    <p class="fine">Everything here is simulated, including the “real” road. Each dream was trained once, on 1,500 batches of drives. Researchers see the same problem in full-size robot world models: <a href="https://arxiv.org/abs/2610.09134">World Models Dream of Success</a>.</p>
+    <h3>More crashes to learn from didn’t fix it</h3>
+    <p>The obvious repair is to show the careful dream some bad driving. So some of its teachers were swapped for drivers who never look at the road. Even when half of them never looked, only 3% of the test drives crashed in the dream.</p>
+    <p>Unsteady hands helped more. When every careful driver watched the road but steered a little wrong, the dream saw half as many crashes in training and dreamed three to four times as many.</p>
+    <div class="scroll"><table>
+      <tr><th>The dream learned from</th><th>Training drives off the road</th><th>Test drives it crashed</th></tr>
+      <tr><td>Careful drivers</td><td>0%</td><td>0%</td></tr>
+      <tr><td>10% never look</td><td>10%</td><td>0%</td></tr>
+      <tr><td>25% never look</td><td>24%</td><td>0%</td></tr>
+      <tr><td>50% never look</td><td>49%</td><td>3%</td></tr>
+      <tr><td>Everyone has unsteady hands</td><td>23%</td><td>9 to 12%</td></tr>
+      <tr><td>All kinds of drivers</td><td>48%</td><td>19 to 24%</td></tr>
+      <tr><td>Drivers who often crash</td><td>73%</td><td>16 to 21%</td></tr>
+      <tr><td>The real road</td><td></td><td>61%</td></tr>
+    </table></div>
+    <p>One explanation, not tested yet, is that the network can tell the two groups apart from the first few frames. It learns the wheel for the drivers who never look, and keeps ignoring it for everyone else.</p>
+    <p class="fine">Everything here is simulated, including the “real” road. The first three dreams were each trained three times. The lines on the chart are averages and the shading is the range. In the table, the 50% dream was trained once, and the 10%, 25% and unsteady ones twice. Researchers see the same problem in full-size robot world models: <a href="https://arxiv.org/abs/2610.09134">World Models Dream of Success</a> and <a href="https://arxiv.org/abs/2608.24885">Do Robotic World Models Really Follow Actions?</a></p>
   </section>
 </main>
 <script type="module" src="main.js"></script>

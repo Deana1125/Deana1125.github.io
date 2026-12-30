@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "Dream driver",
-      summary: "Can you test a driver inside a neural network’s imagination? Cover the road and steer by the dream, while the real car keeps moving. I compared three dreams with the simulated road they came from. The one with the clearest picture had learned only from careful drivers, and it passed every bad driver.",
+      summary: "Can you test a driver inside a neural network’s imagination? Cover the road and steer by the dream, while the real car keeps moving. I compared three dreams with the simulated road they came from. The one with the clearest picture had learned only from careful drivers, and it passed every bad driver. Showing it more crashes barely helped.",
       stack: "PyTorch, NumPy, plain JavaScript",
       image: "projects/dream-driver.png",
       alt: "Two views side by side. On the simulated road the car is on the grass. In the dream it is still in the middle of the road.",

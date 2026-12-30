@@ -86,11 +86,16 @@ setInterval(tick, 100);
 
 const exam = await (await fetch("exam.json")).json();
 const mean = (rows) => [0, ...rows[0].map((_, i) => rows.reduce((a, r) => a + r[i], 0) / rows.length)];
+const kind = (name, color, from) => { // the average of every training run of this kind, and the range between them
+  const runs = Object.keys(exam.tests).filter((k) => k.split("-")[0] === from).map((k) => mean(exam.tests[k].each));
+  const at = (f) => runs[0].map((_, i) => f(runs.map((r) => r[i])));
+  return { name, color, values: at((v) => v.reduce((a, b) => a + b) / v.length), low: at((v) => Math.min(...v)), high: at((v) => Math.max(...v)) };
+};
 chart($("chart"), [
   { name: "real road", color: "#f0f0eb", values: mean(exam.real) },
-  { name: "dream from careful drivers", color: "#338ced", values: mean(exam.tests.careful.each) },
-  { name: "dream from all kinds", color: "#e76624", values: mean(exam.tests.mixed.each) },
-  { name: "dream from drivers who often crash", color: "#00a888", values: mean(exam.tests.wild.each) },
+  kind("dream from careful drivers", "#338ced", "careful"),
+  kind("dream from all kinds", "#e76624", "mixed"),
+  kind("dream from drivers who often crash", "#00a888", "wild"),
 ]);
 
 new IntersectionObserver(async (seen, me) => { // the other networks load when the reader gets here
