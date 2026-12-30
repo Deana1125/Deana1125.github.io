@@ -39,9 +39,9 @@
     <p>If the model keeps just the one note that has the answer, 4% of the memory is enough for 478 of the 480 questions. But who tells it which note that is? It usually has to throw things away before anyone asks.</p>
     <p>So in another version it could peek. It heard the question first and kept the words it looked at most. That got 68% right at 13% of the memory, still behind the blurry version’s 84%.</p>
     <p>Judging words by how much the model looked at them while reading was worse than picking notes at random. In these notes much of that attention goes to line breaks, full stops and the word “The”, while names and numbers get erased.</p>
-    <h3>The cliff was mostly careless rounding</h3>
-    <p>At one bit per number the blurry memory above gets nothing right. It looks like a hard limit, but it isn’t. With one bit, every number has to become one of two values, and here they are the smallest and the largest in its group. So everything gets pushed to an extreme.</p>
-    <p>Put the two values where the numbers actually are and the same 7% of the memory gets 20% right, ahead of random forgetting at 10%. At two bits it goes from 84% to 91%, for one more percent of memory.</p>
+    <h3>Below two bits it falls off a cliff</h3>
+    <p>At one bit per number the blurry memory above gets nothing right. Part of that is careless rounding. With one bit, every number has to become one of two values, and here they are the smallest and the largest in its group. So everything gets pushed to an extreme.</p>
+    <p>Put the two values where the numbers actually are and the same 7% of the memory gets 20% right, ahead of random forgetting at 10% but well behind the version that peeked, at 63%. At two bits it goes from 84% to 91%, for one more percent of memory.</p>
     <p>Rounding also hurts one half more than the other. Each word is stored as a key, which is how it gets found, and a value, which is what it says. With perfect values and one-bit keys the model got 5 of the 480 questions right. With perfect keys and one-bit values it got 125.</p>
     <h3>What this doesn’t show</h3>
     <p>This is one small model and short pages, about 200 pieces of text each. The questions ask for one fact at a time. <a href="https://arxiv.org/abs/2510.10964">Another study</a> found that forgetting was the better choice for small models solving reasoning problems, where most of what gets forgotten is the model’s own working. The two results may both be right for their own task.</p>
