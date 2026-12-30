@@ -11,6 +11,14 @@ const SITE = {
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [
     {
+      name: "Blurry or missing",
+      summary: "If an AI is short on memory, should it remember everything badly or forget some of it completely? Pick a note and ask both versions about it. They get the same number of bytes. With a fifth of its memory left, the blurry one still answered 98% of the questions. The one that forgot notes at random got 21%.",
+      stack: "Gemma 3 1B, PyTorch, plain JavaScript",
+      image: "projects/blurry-or-missing.png",
+      alt: "The same page of notes twice, blurred on the left and mostly erased on the right. Asked where my sister is flying to, the blurry copy says Lima, which is right, and the other says Paris.",
+      demo: "play/blurry-or-missing/"
+    },
+    {
       name: "Dream driver",
       summary: "Can you test a driver inside a neural network’s imagination? Cover the road and steer by the dream, while the real car keeps moving. I compared three dreams with the simulated road they came from. The one with the clearest picture had learned only from careful drivers, and it passed every bad driver. Showing it more crashes barely helped.",
       stack: "PyTorch, NumPy, plain JavaScript",

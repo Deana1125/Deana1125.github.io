@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blurry or missing</title>
+<meta name="description" content="A language model runs short on memory. Should it remember everything badly, or forget some of it completely?">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>Blurry or missing</h1>
+    <p>A language model read this page of notes, then lost most of its memory of it. One copy remembers every word, badly. The other remembers some words perfectly and the rest are gone. Both use the same number of bytes. Pick a note and ask about it.</p>
+  </header>
+  <section class="controls" aria-label="Memory settings">
+    <div><label for="size">Memory left: <b id="left"></b></label><input type="range" id="size" min="0" max="4" step="1"></div>
+    <div><label for="way">What gets forgotten</label><select id="way">
+      <option value="whole notes">Notes picked at random</option>
+      <option value="newest">The oldest notes</option>
+      <option value="most attended">Words the model looked at least</option>
+      <option value="knew the question">Words it ignores when it hears the question</option>
+    </select></div>
+    <button id="next">Another page</button>
+  </section>
+  <section class="sheets">
+    <div class="sheet" id="blurry"><h2>Blurry</h2><p class="score"></p><ol></ol></div>
+    <div class="sheet" id="missing"><h2>Missing</h2><p class="score"></p><ol></ol></div>
+  </section>
+  <section class="answers" aria-live="polite">
+    <p id="question"></p>
+    <div><p class="reply" id="a-blurry"></p><p class="reply" id="a-missing"></p></div>
+  </section>
+  <p class="small">These are saved replies from Gemma 3 1B. The holes are the exact pieces it lost. The blur is only a picture: what got rougher is the numbers the model stores for each word.</p>
+  <section id="results">
+    <h2>Badly remembered was good enough</h2>
+    <p>There are 20 pages like this one, with 24 notes each and a question for every note. With all of its memory the model got 99% of the 480 questions right. At a fifth of the memory, the blurry version still got 98%. Forgetting notes at random got 21%.</p>
+    <h3>Right answers</h3>
+    <div id="chart"></div>
+    <div class="scroll"><table id="table"></table></div>
+    <h3>Forgetting only works if you know what will be asked</h3>
+    <p>If the model keeps just the one note that has the answer, 4% of the memory is enough for 478 of the 480 questions. But who tells it which note that is? It usually has to throw things away before anyone asks.</p>
+    <p>So in another version it could peek. It heard the question first and kept the words it looked at most. That got 68% right at 13% of the memory, still behind the blurry version’s 84%.</p>
+    <p>Judging words by how much the model looked at them while reading was worse than picking notes at random. In these notes much of that attention goes to line breaks, full stops and the word “The”, while names and numbers get erased.</p>
+    <h3>Blurry has a cliff</h3>
+    <p>At one bit per number the blurry memory falls apart. The model answers in scrambled words and gets nothing right. Even random forgetting does better there.</p>
+    <h3>What this doesn’t show</h3>
+    <p>This is one small model and short pages, about 200 pieces of text each. The questions ask for one fact at a time. <a href="https://arxiv.org/abs/2510.10964">Another study</a> found that forgetting was the better choice for small models solving reasoning problems, where most of what gets forgotten is the model’s own working. The two results may both be right for their own task.</p>
+    <p>Why does it matter? The memory of a conversation grows with every word, and storage companies say it is <a href="https://www.sdxcentral.com/analysis/why-kv-cache-is-key-to-ai-memory-woes/">adding to the memory shortage</a>. The blurry method here follows <a href="https://arxiv.org/abs/2402.02750">KIVI</a>, from 2024.</p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</html>

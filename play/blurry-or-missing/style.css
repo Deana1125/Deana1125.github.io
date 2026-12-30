@@ -1,0 +1,51 @@
+:root{color-scheme:light;--desk:#c9d6dc;--pad:#fff3a8;--rule:#b9cfe0;--ink:#16264d;--soft:#43536f;--blur:#1f4fc0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.5 "Gill Sans","Gill Sans Nova","Trebuchet MS",Candara,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px clamp(14px,4vw,44px) 80px}
+h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.025em;margin:0;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+h3{font-size:22px;margin:36px 0 0}
+p{margin:14px 0 0;max-width:64ch;text-wrap:pretty}
+a{color:var(--blur)}
+.small{font-size:16px;color:var(--soft)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;margin-top:28px}
+.controls label{display:block}
+input[type=range]{width:min(300px,80vw);height:44px;accent-color:var(--ink);display:block}
+select,button{font:inherit;color:inherit;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:4px;background:transparent;max-width:100%}
+button{cursor:pointer}
+#next:hover{background:var(--ink);color:var(--desk)}
+:focus-visible{outline:3px solid var(--blur);outline-offset:2px}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,32px);margin-top:20px}
+.sheet{display:grid;grid-template-rows:auto auto 1fr}
+.sheet h2{font-size:26px}
+.score{margin:0 0 8px;font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}
+ol button{display:block;width:100%;height:100%;min-height:36px;text-align:left;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:var(--pad);padding:4px 10px;line-height:1.45}
+li{height:var(--row,auto)}
+ol button{position:relative;padding-right:28px}
+.miss{position:absolute;right:9px;top:4px;font-weight:700}
+ol button:hover{background:#ffec7d}
+ol button[aria-pressed=true]{box-shadow:inset 5px 0 var(--ink);background:#ffe65c}
+#blurry .text{filter:blur(var(--b,0));display:inline-block}
+.hole{background:var(--desk);color:transparent;user-select:none;-webkit-user-select:none;padding:3px 0}
+.answers{position:sticky;bottom:0;margin-top:16px;background:var(--ink);color:#fff;padding:12px 18px 16px;border-radius:4px;z-index:1}
+.answers p{margin:0;max-width:none}
+.answers div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,32px);margin-top:4px}
+.reply{font-size:clamp(20px,2.6vw,28px);line-height:1.25;overflow-wrap:anywhere}
+.reply small{display:block;font-size:15px;color:#ccd8ea;margin-top:2px}
+#results{margin-top:72px}
+#results section{margin-top:44px}
+.readout{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:16px;max-width:none}
+.readout i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:7px}
+.readout b{font-variant-numeric:tabular-nums}
+svg{display:block;margin-top:10px;touch-action:pan-y}
+svg text{fill:var(--soft);font-size:14px}
+.grid{stroke:#b3c2c9}
+.hair{stroke:var(--soft)}
+.line{fill:none;stroke-width:2;stroke-linejoin:round}
+.dot{stroke:var(--desk);stroke-width:2}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 12px;border-bottom:1px solid #a9bac2}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+@media(max-width:640px){ol button{font-size:14px;padding:4px 20px 4px 7px}.miss{right:6px}.answers{padding:10px 14px 12px}}
