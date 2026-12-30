@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream driver</title>
+<meta name="description" content="Close your eyes and steer by what a small neural network imagines. The real car keeps moving.">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>Dream driver</h1>
+    <p>A small neural network has watched a lot of driving. Cover the real road and steer by what the network imagines. The real car keeps moving.</p>
+  </header>
+  <section class="worlds" aria-label="Driving game">
+    <figure id="real"><figcaption>The road</figcaption><div class="view"><canvas width="64" height="40"></canvas><p class="cover">covered</p></div></figure>
+    <figure id="dream"><figcaption>The dream</figcaption><div class="view"><canvas width="64" height="40"></canvas></div></figure>
+  </section>
+  <section class="dash">
+    <div class="wheel"><button id="left" aria-label="Steer left">←</button><button id="right" aria-label="Steer right">→</button></div>
+    <button id="go">Cover the road</button>
+    <p id="clock"><b>0.0</b> s</p>
+    <p id="say" role="status"></p>
+    <label><input type="checkbox" id="auto" checked> Autopilot steers</label>
+    <fieldset id="teachers"><legend>The network learned from</legend>
+      <label><input type="radio" name="t" value="careful" checked> careful drivers</label>
+      <label><input type="radio" name="t" value="mixed"> all kinds of drivers</label>
+      <label><input type="radio" name="t" value="wild"> drivers who often crash</label>
+    </fieldset>
+  </section>
+  <section id="exam">
+    <h2>The clearest dream was the worst judge of driving</h2>
+    <p>Could you test a driver inside a dream like this? 24 simulated drivers took the same test on the real road and in three dreams. Some of them steer well, some react late or hardly correct. On the real road 61% of the drives left the road within 8 seconds.</p>
+    <p>The dream that learned from careful drivers stays sharp for the whole test, and nobody ever crashed in it. It had almost never seen a car leave the road. Jam its wheel to one side and the car moves about 5% as far as it should after a second, so every driver looks fine.</p>
+    <p>The dreams that had seen bad driving look blurrier. They still missed about two thirds of the crashes, but after 4 seconds they put the drivers in nearly the same order as the real road did.</p>
+    <h3>Cars that left the road</h3>
+    <div id="chart"></div>
+    <p class="fine">Everything here is simulated, including the “real” road. Each dream was trained once, on 1,500 batches of drives. Researchers see the same problem in full-size robot world models: <a href="https://arxiv.org/abs/2610.09134">World Models Dream of Success</a>.</p>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</html>

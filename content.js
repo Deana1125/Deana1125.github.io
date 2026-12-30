@@ -11,6 +11,14 @@ const SITE = {
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [
     {
+      name: "Dream driver",
+      summary: "Can you test a driver inside a neural network’s imagination? Cover the road and steer by the dream, while the real car keeps moving. I compared three dreams with the simulated road they came from. The one with the clearest picture had learned only from careful drivers, and it passed every bad driver.",
+      stack: "PyTorch, NumPy, plain JavaScript",
+      image: "projects/dream-driver.png",
+      alt: "Two views side by side. On the simulated road the car is on the grass. In the dream it is still in the middle of the road.",
+      demo: "play/dream-driver/"
+    },
+    {
       name: "Brownout",
       summary: "How low can the voltage go before an AI loses its mind? Brownout keeps a real language model’s weights in simulated low-voltage memory and turns the voltage down. Protecting half the bits in each weight worked as well as protecting all of them. There is also one bit in 8 billion that makes it say “и” until it runs out of room.",
       stack: "Gemma 3 1B, Python, SystemVerilog, ngspice, SKY130",

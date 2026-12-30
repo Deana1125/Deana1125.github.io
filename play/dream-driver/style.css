@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--road:#232327;--deep:#18181b;--paint:#f0f0eb;--soft:#b9b9c1;--sun:#ffc83c;--line:#45454d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--road);color:var(--paint);font:18px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:32px clamp(16px,4vw,48px) 80px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1;letter-spacing:-.03em;margin:0;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:14px 0 0;max-width:62ch;text-wrap:pretty}
+a{color:var(--sun)}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+figure{margin:0}
+figcaption{color:var(--soft);font-size:16px;margin-bottom:6px}
+.view{position:relative;border:3px solid var(--deep);background:var(--deep)}
+canvas{display:block;width:100%;aspect-ratio:64/40;image-rendering:pixelated}
+.cover{position:absolute;inset:0;margin:0;max-width:none;display:none;place-content:center;background:var(--deep);color:var(--soft)}
+.blind #real .cover{display:grid}
+.blind #dream .view{border-color:var(--sun)}
+.dash{display:grid;grid-template-columns:auto auto auto 1fr;gap:12px 20px;align-items:center;margin-top:18px}
+.dash p{margin:0}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--paint);min-height:52px;padding:8px 22px;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#go{background:var(--sun);border-color:var(--sun);color:#1c1400;font-weight:600;min-width:11em;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wheel{display:flex;gap:8px}
+.wheel button:active{background:var(--paint);color:var(--road)}
+#clock{white-space:nowrap}
+#clock b{font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+#say{min-height:3em;display:flex;align-items:center}
+label{grid-column:1/-1;color:var(--soft);font-size:16px;width:fit-content;min-height:44px;display:flex;align-items:center;gap:8px}
+input{width:20px;height:20px;accent-color:var(--sun)}
+#exam{margin-top:64px;padding-top:40px;border-top:6px dashed var(--line)}
+@media(max-width:720px){
+  .worlds{gap:8px}
+  .blind .worlds{grid-template-columns:1fr}
+  .blind #real{display:none}
+  .dash{grid-template-columns:auto 1fr}
+  #go{grid-column:1/-1;grid-row:1}
+  #clock{text-align:right}
+  #say{grid-column:1/-1}
+  .wheel button{min-width:72px;min-height:60px}
+}
+fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;color:var(--soft);font-size:16px}
+fieldset label{color:var(--paint)}
+legend{float:left;padding:0}
+.readout{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:16px;max-width:none;color:var(--soft)}
+.readout i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px}
+.readout b{color:var(--paint);font-variant-numeric:tabular-nums}
+.when{min-width:6em}
+svg{display:block;margin-top:10px;touch-action:pan-y}
+svg text{fill:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.grid{stroke:#37373e}
+.hair{stroke:var(--soft)}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dot{stroke:var(--road);stroke-width:2}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 14px 5px 0;border-bottom:1px solid var(--line)}
+h3{font-size:20px;margin:36px 0 0}
+.fine{font-size:16px;color:var(--soft)}
