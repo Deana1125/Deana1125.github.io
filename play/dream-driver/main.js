@@ -2,6 +2,7 @@ import { Road, W, H } from "./road.js";
 import { Dream, unpack } from "./dream.js";
 import { read, autopilot } from "./eyes.js";
 import { chart } from "./chart.js";
+import { wheel } from "./wheel.js";
 
 const $ = (id) => document.getElementById(id), P = W * H;
 const paint = (canvas, img) => {
@@ -70,9 +71,10 @@ addEventListener("keydown", (e) => { if (keys[e.key] && !e.defaultPrevented && !
 addEventListener("keyup", (e) => { if (keys[e.key]) hold(keys[e.key], false); });
 addEventListener("blur", () => { held.left = held.right = false; });
 
-const learned = {};
+const files = {}, learned = {};
+const weights = (from) => files[from] ??= fetch(`${from}.bin`).then((r) => r.arrayBuffer()).then(unpack);
 async function learn(from) {
-  learned[from] ??= new Dream(unpack(await (await fetch(`${from}.bin`)).arrayBuffer()));
+  learned[from] ??= new Dream(await weights(from));
   if (document.querySelector("#teachers :checked").value !== from) return; // another one was picked meanwhile
   dream = learned[from];
   reset();
@@ -90,3 +92,11 @@ chart($("chart"), [
   { name: "dream from all kinds", color: "#e76624", values: mean(exam.tests.mixed.each) },
   { name: "dream from drivers who often crash", color: "#00a888", values: mean(exam.tests.wild.each) },
 ]);
+
+new IntersectionObserver(async (seen, me) => { // the other networks load when the reader gets here
+  if (!seen.some((e) => e.isIntersecting)) return;
+  me.disconnect();
+  const boxes = [...document.querySelectorAll("#wheel figure")];
+  const worlds = await Promise.all(boxes.map(async (box) => ({ box, dream: box.dataset.dream && new Dream(await weights(box.dataset.dream)) })));
+  wheel($("hold"), worlds, paint, 14);
+}, { rootMargin: "400px" }).observe($("wheel"));

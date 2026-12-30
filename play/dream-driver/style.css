@@ -26,7 +26,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #say{min-height:3em;display:flex;align-items:center}
 label{grid-column:1/-1;color:var(--soft);font-size:16px;width:fit-content;min-height:44px;display:flex;align-items:center;gap:8px}
 input{width:20px;height:20px;accent-color:var(--sun)}
-#exam{margin-top:64px;padding-top:40px;border-top:6px dashed var(--line)}
+#wheel,#exam{margin-top:64px;padding-top:40px;border-top:6px dashed var(--line)}
+#hold{display:block;width:min(100%,560px);height:44px;margin-top:18px;cursor:grab}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.four figure{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+.four figcaption{align-self:end}
+.four p{font-size:16px;margin-top:6px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.four{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){
   .worlds{gap:8px}
   .blind .worlds{grid-template-columns:1fr}

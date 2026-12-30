@@ -26,6 +26,18 @@
       <label><input type="radio" name="t" value="wild"> drivers who often crash</label>
     </fieldset>
   </section>
+  <section id="wheel">
+    <h2>One of these steering wheels does almost nothing</h2>
+    <p>The same moment on the same road. Turn the wheel and hold it for a second. Each picture shows where the car ends up.</p>
+    <input type="range" id="hold" min="-50" max="50" value="-30" aria-label="Steering, from left to right">
+    <div class="four">
+      <figure><figcaption>The road</figcaption><div class="view"><canvas width="64" height="40"></canvas></div><p>loading</p></figure>
+      <figure data-dream="careful"><figcaption>Dream from careful drivers</figcaption><div class="view"><canvas width="64" height="40"></canvas></div><p>loading</p></figure>
+      <figure data-dream="mixed"><figcaption>Dream from all kinds of drivers</figcaption><div class="view"><canvas width="64" height="40"></canvas></div><p>loading</p></figure>
+      <figure data-dream="wild"><figcaption>Dream from drivers who often crash</figcaption><div class="view"><canvas width="64" height="40"></canvas></div><p>loading</p></figure>
+    </div>
+    <p>Careful drivers turn when the road bends. The first dream could explain everything it saw by looking at the road, so it never learned what the wheel is for.</p>
+  </section>
   <section id="exam">
     <h2>The clearest dream was the worst judge of driving</h2>
     <p>Could you test a driver inside a dream like this? 24 simulated drivers took the same test on the real road and in three dreams. Some of them steer well, some react late or hardly correct. On the real road 61% of the drives left the road within 8 seconds.</p>
