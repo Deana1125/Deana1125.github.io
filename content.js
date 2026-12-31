@@ -12,8 +12,8 @@ const SITE = {
   projects: [
     {
       name: "Blurry or missing",
-      summary: "If an AI is short on memory, should it remember everything badly or forget some of it completely? Pick a note and ask both versions about it. They get the same number of bytes. With a fifth of its memory left, the blurry one still answered 98% of the questions. The one that forgot notes at random got 21%.",
-      stack: "Gemma 3 1B, PyTorch, plain JavaScript",
+      summary: "If an AI is short on memory, should it remember everything badly or forget some of it completely? Pick a note and ask both versions about it. They get the same number of bytes. With a fifth of its memory left, the blurry one still answered 98% of the questions. The one that forgot notes at random got 21%. A model four times bigger did even better, and usually noticed when a whole note was gone.",
+      stack: "Gemma 3 1B and 4B, PyTorch, plain JavaScript",
       image: "projects/blurry-or-missing.png",
       alt: "The same page of notes twice, blurred on the left and mostly erased on the right. Asked where my sister is flying to, the blurry copy says Lima, which is right, and the other says Paris.",
       demo: "play/blurry-or-missing/"

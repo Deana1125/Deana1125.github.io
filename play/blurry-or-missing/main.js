@@ -1,10 +1,11 @@
-import { pages, summary } from "./data.js";
+import * as small from "./data.js";
 import { chart } from "./chart.js";
 
 const $ = (s) => document.querySelector(s);
 const SIZES = [1, 2, 3, 4, 8]; // bits kept by the blurry memory. The missing one gets the same bytes.
 const GRADE = ["Right", "Wrong, that’s from another note", "Wrong", "Doesn’t know"];
 const BLUR = { 1: 5, 2: 1.7, 3: .9, 4: .5, 8: 0 };
+let { pages, summary } = small;
 const state = { page: 0, note: 0, size: 1, way: "whole notes" };
 
 const cell = (way) => pages[state.page].ways[way][SIZES[state.size]];
@@ -70,9 +71,28 @@ $("#next").onclick = () => { state.page = (state.page + 1) % pages.length; draw(
 addEventListener("resize", sameHeights);
 draw();
 
-chart($("#chart"), summary);
 const NAMES = { "blurry": "Blurry", "knew the question": "Missing, chosen after seeing the question", "newest": "Missing, oldest first", "whole notes": "Missing, notes at random", "most attended": "Missing, what it looked at least" };
 const row = (tag, cells) => { const tr = document.createElement("tr"); tr.append(...cells.map((t) => Object.assign(document.createElement(tag), { textContent: t }))); return tr; };
-$("#table").append(
-  row("th", ["Memory left", ...SIZES.map((b) => `${Math.round(summary.find((r) => r.way === "blurry" && r.bits === b).share * 100)}%`)]),
-  ...Object.entries(NAMES).map(([way, name]) => row("td", [name, ...SIZES.map((b) => { const r = summary.find((x) => x.way === way && x.bits === b); return `${Math.round(r.right / r.asked * 100)}%`; })])));
+let stop;
+function totals() {
+  const find = (way, b) => summary.find((r) => r.way === way && r.bits === b);
+  stop?.();
+  stop = chart($("#chart"), summary);
+  $("#table").replaceChildren(
+    row("th", ["Memory left", ...SIZES.map((b) => `${Math.round(find("blurry", b).share * 100)}%`)]),
+    ...Object.entries(NAMES).map(([way, name]) => row("td", [name, ...SIZES.map((b) => { const r = find(way, b); return `${Math.round(r.right / r.asked * 100)}%`; })])));
+}
+
+const load = { "1B": async () => small, "4B": () => import("./data-4b.js") };
+async function use(model) {
+  let data;
+  try { data = await load[model](); } catch { $("#model").value = $("#who").textContent.slice(-2); return; }
+  if ($("#model").value !== model) return; // switched again while this was loading
+  ({ pages, summary } = data);
+  for (const s of document.querySelectorAll(".who")) s.textContent = `Gemma 3 ${model}`;
+  draw();
+  totals();
+}
+$("#model").value = "1B";
+$("#model").onchange = (e) => use(e.target.value);
+totals();

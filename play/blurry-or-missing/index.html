@@ -18,6 +18,10 @@
       <option value="most attended">Words the model looked at least</option>
       <option value="knew the question">Words it ignores when it hears the question</option>
     </select></div>
+    <div><label for="model">Who is reading</label><select id="model">
+      <option value="1B">Gemma 3 1B, the small one</option>
+      <option value="4B">Gemma 3 4B, four times bigger</option>
+    </select></div>
     <button id="next">Another page</button>
   </section>
   <section class="sheets">
@@ -28,11 +32,11 @@
     <p id="question"></p>
     <div><p class="reply" id="a-blurry"></p><p class="reply" id="a-missing"></p></div>
   </section>
-  <p class="small">These are saved replies from Gemma 3 1B. The holes are the exact pieces it lost. The blur is only a picture: what got rougher is the numbers the model stores for each word.</p>
+  <p class="small">These are saved replies from <span class="who" id="who">Gemma 3 1B</span>. The holes are the exact pieces it lost. The blur is only a picture: what got rougher is the numbers the model stores for each word.</p>
   <section id="results">
     <h2>Badly remembered was good enough</h2>
-    <p>There are 20 pages like this one, with 24 notes each and a question for every note. With all of its memory the model got 99% of the 480 questions right. At a fifth of the memory, the blurry version still got 98%. Forgetting notes at random got 21%.</p>
-    <h3>Right answers</h3>
+    <p>There are 20 pages like this one, with 24 notes each and a question for every note. With all of its memory Gemma 3 1B, the small model, got 99% of the 480 questions right. At a fifth of the memory, the blurry version still got 98%. Forgetting notes at random got 21%. The numbers in the text are for the small model until the section on the bigger one.</p>
+    <h3>Right answers, <span class="who">Gemma 3 1B</span></h3>
     <div id="chart"></div>
     <div class="scroll"><table id="table"></table></div>
     <h3>Forgetting only works if you know what will be asked</h3>
@@ -40,11 +44,23 @@
     <p>So in another version it could peek. It heard the question first and kept the words it looked at most. That got 68% right at 13% of the memory, still behind the blurry version’s 84%.</p>
     <p>Judging words by how much the model looked at them while reading was worse than picking notes at random. In these notes much of that attention goes to line breaks, full stops and the word “The”, while names and numbers get erased.</p>
     <h3>Below two bits it falls off a cliff</h3>
-    <p>At one bit per number the blurry memory above gets nothing right. Part of that is careless rounding. With one bit, every number has to become one of two values, and here they are the smallest and the largest in its group. So everything gets pushed to an extreme.</p>
+    <p>At one bit per number the small model’s blurry memory gets nothing right. Part of that is careless rounding. With one bit, every number has to become one of two values, and here they are the smallest and the largest in its group. So everything gets pushed to an extreme.</p>
     <p>Put the two values where the numbers actually are and the same 7% of the memory gets 20% right, ahead of random forgetting at 10% but well behind the version that peeked, at 63%. At two bits it goes from 84% to 91%, for one more percent of memory.</p>
     <p>Rounding also hurts one half more than the other. Each word is stored as a key, which is how it gets found, and a value, which is what it says. With perfect values and one-bit keys the model got 5 of the 480 questions right. With perfect keys and one-bit values it got 125.</p>
+    <h3>A bigger model did better, and often knew what it had lost</h3>
+    <p>Gemma 3 4B is about four times the size and got the same pages and questions. You can switch to it at the top. With 13% of its memory left, the blurry version got 98% right, up from 84% for the small one.</p>
+    <div class="scroll"><table>
+      <tr><th>13% of the memory left</th><th>Gemma 3 1B</th><th>Gemma 3 4B</th></tr>
+      <tr><td>Blurry, right answers</td><td>84%</td><td>98%</td></tr>
+      <tr><td>Missing, chosen after seeing the question</td><td>68%</td><td>88%</td></tr>
+      <tr><td>Missing, notes at random</td><td>15%</td><td>13%</td></tr>
+      <tr><td>Says it doesn’t know when a random note is gone</td><td>38%</td><td>90%</td></tr>
+    </table></div>
+    <p>Look at the last row. Of the questions each model got wrong after losing notes at random, the small one admitted it didn’t know 38% of the time and otherwise gave a wrong answer. The bigger one admitted it 90% of the time.</p>
+    <p>But that only worked when a whole note was gone. When the memory was cut word by word, by peeking at the question, the bigger model made 59 mistakes and not once said it didn’t know. In 58 of them the answer was a number, and it came back with digits missing or wrong. The rent was $4959 and it said $495. The gate code was 2688 and it said 2888. Is half a number worse than no number?</p>
+    <p>One bit per number is still too little. The bigger model got 2 of 480 right there, and the careful rounding that helped the small model barely helped it, at 15 of 480.</p>
     <h3>What this doesn’t show</h3>
-    <p>This is one small model and short pages, about 200 pieces of text each. The questions ask for one fact at a time. <a href="https://arxiv.org/abs/2510.10964">Another study</a> found that forgetting was the better choice for small models solving reasoning problems, where most of what gets forgotten is the model’s own working. The two results may both be right for their own task.</p>
+    <p>These are two models from one family and short pages, about 200 pieces of text each. The questions ask for one fact at a time. <a href="https://arxiv.org/abs/2510.10964">Another study</a> found that forgetting was the better choice for small models solving reasoning problems, where most of what gets forgotten is the model’s own working. The two results may both be right for their own task.</p>
     <p>Why does it matter? The memory of a conversation grows with every word, and storage companies say it is <a href="https://www.sdxcentral.com/analysis/why-kv-cache-is-key-to-ai-memory-woes/">adding to the memory shortage</a>. The blurry method here follows <a href="https://arxiv.org/abs/2402.02750">KIVI</a>, from 2024.</p>
   </section>
 </main>

@@ -56,5 +56,7 @@ export function chart(box, summary) {
     });
     plot.replaceChildren(svg); move();
   }
-  new ResizeObserver(draw).observe(plot);
+  const watch = new ResizeObserver(draw);
+  watch.observe(plot);
+  return () => watch.disconnect();
 }
