@@ -11,6 +11,14 @@ const SITE = {
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [
     {
+      name: "Brain in the next room",
+      summary: "Should a robot carry its brain, or leave it on a computer in the next room? This one rolls down a hallway, and you can cut its Wi-Fi, shove it, or send in a cat. If its sense of balance is next door, it falls over. Its eyes can live there quite well: a bigger network over Wi-Fi beat a smaller one on the robot, until the silences got to about 2 seconds. Slowing down helped more than either. All simulated.",
+      stack: "PyTorch, SciPy, plain JavaScript",
+      image: "projects/brain-next-room.png",
+      alt: "A two-wheeled robot carrying a cup leans back to stop in front of an orange cat. Dots link it to a computer in the next room, labelled eyes.",
+      demo: "play/brain-next-room/"
+    },
+    {
       name: "Blurry or missing",
       summary: "If an AI is short on memory, should it remember everything badly or forget some of it completely? Pick a note and ask both versions about it. They get the same number of bytes. With a fifth of its memory left, the blurry one still answered 98% of the questions. The one that forgot notes at random got 21%. Then erase half a number and see what happens: neither model ever says it doesn’t know. Erase the whole note and it usually does.",
       stack: "Gemma 3 1B and 4B, PyTorch, plain JavaScript",
