@@ -47,6 +47,7 @@ function tick() {
   if (on) { heard = w !== "board" && told; mind = moves.reduce((q, u) => after(q, u), old); }
   hold = here || heard ? .3 : hold - DT;
   goal = clip(goal + DT * (hold > 0 ? -2.5 : 1), 0, top_());
+  if ($("ease").checked && w !== "board" && silent > .2 && goal > top_() / 2) goal -= 3.5 * DT;
   const u = push(remoteBalance ? mind : s, goal);
   const kick = (Math.random() < DT ? 25 * normal() / DT * .1 : 0) + pending; pending = 0;
   s = after(s, u + kick); mind = after(mind, u).map(v => clip(v, -200, 200));

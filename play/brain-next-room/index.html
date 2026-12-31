@@ -33,11 +33,12 @@
     <div class="more">
       <label>Speed <input type="range" id="speed" min="0.5" max="1.5" step="0.25" value="1"> <output id="mps">1 m/s</output></label>
       <label><input type="checkbox" id="bad"> Bad Wi-Fi, silent for a second now and then</label>
+      <label><input type="checkbox" id="ease"> Slow to half speed when the Wi-Fi is silent</label>
       <p id="tally"></p>
     </div>
   </section>
   <section>
-    <h2>A smarter brain far away beat a smaller one at home</h2>
+    <h2>Balance has to stay on the robot. Its eyes can move out.</h2>
     <p>Big robot brains are heavy and hungry, so running them on a server in another room or building is tempting. Some robot makers do it, and <a href="https://newsletter.semianalysis.com/p/a-brain-too-big-to-carry-on-device">one moved everything back onto the robot</a> after uneven home Wi-Fi caused trouble. So what does a bad connection do to each part of the job? Every version of this simulated robot made the same 240 drives past the same cats.</p>
     <h3>Drives that ended in a fall or a bumped cat</h3>
     <div class="scroll"><table>
@@ -47,9 +48,9 @@
       <tr><td>Same, plus small eyes on the robot</td><td>27%</td><td>27%</td><td>27%</td><td>28%</td><td>32%</td></tr>
       <tr><td>All on the robot, with the small eyes</td><td>41%</td><td>41%</td><td>41%</td><td>41%</td><td>41%</td></tr>
     </table></div>
-    <p>Balance has to stay on the robot. With balance in the next room, 4% of the drives ended in a fall on perfect Wi-Fi and 65% with silences of 2 seconds. The robot does get its next moves in advance, and without bumps in the road that plan is enough. It just can’t know about a shove that hasn’t happened yet.</p>
-    <p>Seeing is different. The big eyes do about 22 times as much arithmetic per picture as the small ones, and moving them next door cost almost nothing. With silences of half a second they were still clearly ahead of the small eyes. At 1 second the lead was small, and at 2 seconds it was gone.</p>
-    <p>Keeping a small pair of eyes on the robot as a backup held up best among the robots that keep rolling.</p>
+    <p>With balance in the next room, 4% of the drives ended in a fall on perfect Wi-Fi and 65% with silences of 2 seconds. The robot does get its next moves in advance, and without bumps in the road that plan is enough. It just can’t know about a shove that hasn’t happened yet.</p>
+    <p>Seeing is different. The big eyes do about 22 times as much arithmetic per picture as the small ones, and moving them next door cost almost nothing. With silences of half a second they were still ahead of small eyes on the robot. With 2 seconds they were behind.</p>
+    <p>How far ahead depends on luck in training. The table shows the first big eyes that were trained. Two more pairs bumped 36% and 32% of the cats on perfect Wi-Fi, where the first bumped 28%. All three beat the small eyes there, and all three lost to them with silences of 2 seconds.</p>
     <h3>Slowing down helped more than a bigger brain</h3>
     <p>At 1 m/s, going from small eyes to big ones took the robot from bumping 41% of the cats to 27%. Keeping the small eyes and rolling at half the speed took it to 4%. It also got a bit more than half as far. At 1.5 m/s even perfect eyes bumped 78%, because a robot that balances needs a long way to stop.</p>
     <div class="scroll"><table>
@@ -59,10 +60,19 @@
       <tr><td>Big eyes</td><td>3%</td><td>27%</td><td>89%</td></tr>
       <tr><td>Perfect eyes</td><td>0%</td><td>8%</td><td>78%</td></tr>
     </table></div>
-    <h3>What if it just stops when the Wi-Fi does?</h3>
-    <p>Then it bumps into fewer cats: 14% of the drives with silences of 2 seconds. It also gets a fifth less far, and part of the improvement is simply that a parked robot doesn’t run into much. For something carrying hot coffee that could still be the right choice.</p>
+    <h3>So what should it do when the Wi-Fi goes quiet?</h3>
+    <p>Slow down, and look with its own small eyes. The table has silences of 2 seconds, with balance on the robot and big eyes next door. You can try this with the last checkbox.</p>
+    <div class="scroll"><table>
+      <tr><th>When the signal is gone</th><th>Cats bumped</th><th>Distance in 10 s</th></tr>
+      <tr><td>Keep going</td><td>45%</td><td>5.7 m</td></tr>
+      <tr><td>Keep going, use the small eyes</td><td>32%</td><td>5.6 m</td></tr>
+      <tr><td>Half speed</td><td>26%</td><td>5.2 m</td></tr>
+      <tr><td>Half speed, use the small eyes</td><td>17%</td><td>5.1 m</td></tr>
+      <tr><td>Stop</td><td>14%</td><td>4.5 m</td></tr>
+    </table></div>
+    <p>Stopping is safest, partly because a parked robot doesn’t run into much. For something carrying hot coffee that could still be the right choice.</p>
     <h3>What this can’t tell you</h3>
-    <p>This is a simulation with small networks trained on drawn pictures. The cats are hard on purpose. Some step out too late for anyone, and even a robot with perfect eyes bumped into 8% of them. A silence came about 5 seconds after the last one ended, which is much worse than most homes. In a <a href="https://pages.cs.wisc.edu/~suman/pubs/wise.pdf">2013 study of 30 homes</a>, Wi-Fi was poor about 2% of the time it was in use.</p>
+    <p>This is a simulation with small networks trained on drawn pictures. The cats are hard on purpose. Some step out too late for anyone, and even a robot with perfect eyes bumped into 8% of them. A silence came about 5 seconds after the last one ended, which is a very bad connection. In a <a href="https://pages.cs.wisc.edu/~suman/pubs/wise.pdf">2013 study of 30 homes</a>, Wi-Fi was poor about 2% of the time it was in use.</p>
   </section>
 </main>
 <script src="eyes.js"></script>
