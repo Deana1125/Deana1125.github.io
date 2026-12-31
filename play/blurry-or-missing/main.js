@@ -1,5 +1,5 @@
 import * as small from "./data.js";
-import { chart } from "./chart.js";
+import { chart, pct } from "./chart.js";
 
 const $ = (s) => document.querySelector(s);
 const SIZES = [1, 2, 3, 4, 8]; // bits kept by the blurry memory. The missing one gets the same bytes.
@@ -71,7 +71,7 @@ $("#next").onclick = () => { state.page = (state.page + 1) % pages.length; draw(
 addEventListener("resize", sameHeights);
 draw();
 
-const NAMES = { "blurry": "Blurry", "knew the question": "Missing, chosen after seeing the question", "newest": "Missing, oldest first", "whole notes": "Missing, notes at random", "most attended": "Missing, what it looked at least" };
+const NAMES = { "blurry": "Blurry", "knew the question, whole notes": "Missing, whole notes chosen after seeing the question", "knew the question": "Missing, words chosen after seeing the question", "newest": "Missing, oldest first", "whole notes": "Missing, notes at random", "most attended": "Missing, what it looked at least" };
 const row = (tag, cells) => { const tr = document.createElement("tr"); tr.append(...cells.map((t) => Object.assign(document.createElement(tag), { textContent: t }))); return tr; };
 let stop;
 function totals() {
@@ -80,7 +80,7 @@ function totals() {
   stop = chart($("#chart"), summary);
   $("#table").replaceChildren(
     row("th", ["Memory left", ...SIZES.map((b) => `${Math.round(find("blurry", b).share * 100)}%`)]),
-    ...Object.entries(NAMES).map(([way, name]) => row("td", [name, ...SIZES.map((b) => { const r = find(way, b); return `${Math.round(r.right / r.asked * 100)}%`; })])));
+    ...Object.entries(NAMES).map(([way, name]) => row("td", [name, ...SIZES.map((b) => { const r = find(way, b); return pct(r.right / r.asked); })])));
 }
 
 const load = { "1B": async () => small, "4B": () => import("./data-4b.js") };

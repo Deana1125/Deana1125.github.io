@@ -6,10 +6,11 @@ const el = (tag, attrs = {}, text) => {
   if (text !== undefined) e.textContent = text;
   return e;
 };
-const pct = (x) => `${Math.round(x * 100)}%`;
+export const pct = (x) => x < 1 && x > .995 ? ">99%" : `${Math.round(x * 100)}%`;
 const LINES = [
   { way: "blurry", name: "blurry", color: "#1f4fc0" },
-  { way: "knew the question", name: "missing, chosen after seeing the question", color: "#8a5a00" },
+  { way: "knew the question", name: "missing word by word, chosen after seeing the question", color: "#8a5a00", dash: true },
+  { way: "knew the question, whole notes", name: "missing whole notes, chosen after seeing the question", color: "#8a5a00" },
   { way: "whole notes", name: "missing, notes picked at random", color: "#a3247a" }
 ];
 
@@ -30,7 +31,7 @@ export function chart(box, summary) {
     svg.append(hair);
     const big = series.map((s) => {
       const p = s.points.map((r) => [x(r.share), y(r.right / r.asked)]);
-      svg.append(el("path", { d: "M" + p.map((q) => q.join(" ")).join("L"), stroke: s.color, class: "line" }));
+      svg.append(el("path", { d: "M" + p.map((q) => q.join(" ")).join("L"), stroke: s.color, class: "line", "stroke-dasharray": s.dash ? "3 5" : "none" }));
       p.forEach(([cx, cy]) => svg.append(el("circle", { cx, cy, r: 4, fill: s.color, class: "dot" })));
       return el("circle", { r: 7, fill: s.color, class: "dot" });
     });
@@ -40,7 +41,7 @@ export function chart(box, summary) {
       big.forEach((c, i) => { const r = series[i].points[at]; c.setAttribute("cx", x(r.share)); c.setAttribute("cy", y(r.right / r.asked)); });
       readout.replaceChildren(`With ${pct(xs[at])} of the memory:`, ...series.map((s) => {
         const item = document.createElement("span"), key = document.createElement("i"), b = document.createElement("b"), r = s.points[at];
-        key.style.background = s.color; b.textContent = pct(r.right / r.asked);
+        key.style.background = s.dash ? `repeating-linear-gradient(90deg, ${s.color} 0 4px, transparent 4px 7px)` : s.color; b.textContent = pct(r.right / r.asked);
         item.append(key, b, ` right, ${s.name}`);
         return item;
       }));

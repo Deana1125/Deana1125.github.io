@@ -16,7 +16,8 @@
       <option value="whole notes">Notes picked at random</option>
       <option value="newest">The oldest notes</option>
       <option value="most attended">Words the model looked at least</option>
-      <option value="knew the question">Words it ignores when it hears the question</option>
+      <option value="knew the question">Words it ignores once asked</option>
+      <option value="knew the question, whole notes">Whole notes it ignores once asked</option>
     </select></div>
     <div><label for="model">Who is reading</label><select id="model">
       <option value="1B">Gemma 3 1B, the small one</option>
@@ -42,22 +43,36 @@
     <h3>Forgetting only works if you know what will be asked</h3>
     <p>If the model keeps just the one note that has the answer, 4% of the memory is enough for 478 of the 480 questions. But who tells it which note that is? It usually has to throw things away before anyone asks.</p>
     <p>So in another version it could peek. It heard the question first and kept the words it looked at most. That got 68% right at 13% of the memory, still behind the blurry version’s 84%.</p>
+    <p>Was that a fair way to forget, though? It left notes with holes in the middle. When the same peek had to keep or drop whole notes, it got 90%, ahead of the blurry version. If the right note was kept, the answer was right 430 times out of 431. If it wasn’t, the model usually said it didn’t know. With only 7% of the memory there is room for about one note, it often picks the wrong one, and cutting word by word does better, 63% against 38%.</p>
+    <p>So the way it forgets matters a lot. It still had to hear the question first, and the blurry version didn’t.</p>
     <p>Judging words by how much the model looked at them while reading was worse than picking notes at random. In these notes much of that attention goes to line breaks, full stops and the word “The”, while names and numbers get erased.</p>
     <h3>Below two bits it falls off a cliff</h3>
     <p>At one bit per number the small model’s blurry memory gets nothing right. Part of that is careless rounding. With one bit, every number has to become one of two values, and here they are the smallest and the largest in its group. So everything gets pushed to an extreme.</p>
-    <p>Put the two values where the numbers actually are and the same 7% of the memory gets 20% right, ahead of random forgetting at 10% but well behind the version that peeked, at 63%. At two bits it goes from 84% to 91%, for one more percent of memory.</p>
+    <p>Put the two values where the numbers actually are and the same 7% of the memory gets 20% right, ahead of random forgetting at 10% but well behind the version that peeked word by word, at 63%. At two bits it goes from 84% to 91%, for one more percent of memory.</p>
     <p>Rounding also hurts one half more than the other. Each word is stored as a key, which is how it gets found, and a value, which is what it says. With perfect values and one-bit keys the model got 5 of the 480 questions right. With perfect keys and one-bit values it got 125.</p>
     <h3>A bigger model did better, and often knew what it had lost</h3>
     <p>Gemma 3 4B is about four times the size and got the same pages and questions. You can switch to it at the top. With 13% of its memory left, the blurry version got 98% right, up from 84% for the small one.</p>
+    <p>It is also much better at picking what to keep once it has heard the question. With 7% of the memory, about one note, it got 466 of the 480 right, and in the other 14 it said it didn’t know. With 20% it got all 480.</p>
     <div class="scroll"><table>
       <tr><th>13% of the memory left</th><th>Gemma 3 1B</th><th>Gemma 3 4B</th></tr>
       <tr><td>Blurry, right answers</td><td>84%</td><td>98%</td></tr>
-      <tr><td>Missing, chosen after seeing the question</td><td>68%</td><td>88%</td></tr>
+      <tr><td>Missing, words chosen after seeing the question</td><td>68%</td><td>88%</td></tr>
+      <tr><td>Missing, whole notes chosen after seeing the question</td><td>90%</td><td>>99%</td></tr>
       <tr><td>Missing, notes at random</td><td>15%</td><td>13%</td></tr>
       <tr><td>Says it doesn’t know when a random note is gone</td><td>38%</td><td>90%</td></tr>
     </table></div>
     <p>Look at the last row. Of the questions each model got wrong after losing notes at random, the small one admitted it didn’t know 38% of the time and otherwise gave a wrong answer. The bigger one admitted it 90% of the time.</p>
-    <p>But that only worked when a whole note was gone. When the memory was cut word by word, by peeking at the question, the bigger model made 59 mistakes and not once said it didn’t know. In 58 of them the answer was a number, and it came back with digits missing or wrong. The rent was $4959 and it said $495. The gate code was 2688 and it said 2888. Is half a number worse than no number?</p>
+    <h3>Half a number is worse than no number</h3>
+    <p>When the big model’s memory was cut word by word, it made 59 mistakes and not once said it didn’t know. In 58 of them the answer was a number. So this test does it on purpose: take one note with a number in it and erase half the number, all of it, or the whole note. The rest of the page stays exact.</p>
+    <div class="torn">
+      <div id="erase" role="group" aria-label="What to erase"></div>
+      <p class="strip" id="torn"></p>
+      <p id="torn-q"></p>
+      <div class="pair" aria-live="polite"><p class="reply" id="torn-1B"></p><p class="reply" id="torn-4B"></p></div>
+      <button id="torn-next">Another number</button>
+    </div>
+    <div class="scroll"><table id="torn-table"></table></div>
+    <p>With half a number left, neither model ever said it didn’t know, in 121 tries each. It doesn’t seem to notice that anything is missing. It reads out what’s left, or fills in the rest. With the whole number gone but the sentence still there, it mostly borrows a number from another note. Only when the whole note is gone does it say so. If a memory has to lose something, whole notes look like the safer thing to lose.</p>
     <p>One bit per number is still too little. The bigger model got 2 of 480 right there, and the careful rounding that helped the small model barely helped it, at 15 of 480.</p>
     <h3>What this doesn’t show</h3>
     <p>These are two models from one family and short pages, about 200 pieces of text each. The questions ask for one fact at a time. <a href="https://arxiv.org/abs/2510.10964">Another study</a> found that forgetting was the better choice for small models solving reasoning problems, where most of what gets forgotten is the model’s own working. The two results may both be right for their own task.</p>
@@ -65,4 +80,5 @@
   </section>
 </main>
 <script type="module" src="main.js"></script>
+<script type="module" src="erase.js"></script>
 </html>

@@ -48,4 +48,14 @@ svg text{fill:var(--soft);font-size:14px}
 table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:6px 12px;border-bottom:1px solid #a9bac2}
 th:first-child,td:first-child{text-align:left;padding-left:0}
-@media(max-width:640px){ol button{font-size:14px;padding:4px 20px 4px 7px}.miss{right:6px}.answers{padding:10px 14px 12px}}
+.torn{margin-top:18px;padding:18px;background:var(--ink);color:#fff;border-radius:4px}
+#erase{display:flex;flex-wrap:wrap;gap:8px}
+.torn button{border-color:#fff}
+.torn button:hover{background:#2b3f70}
+.torn button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.torn :focus-visible{outline-color:#ffe65c}
+.strip{background:var(--pad);color:var(--ink);padding:10px 14px;font-size:clamp(20px,3vw,30px);line-height:1.4;max-width:none}
+.strip .hole{background:var(--ink)}
+.torn .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,32px);margin:10px 0 18px}
+.torn .pair p{margin:0}
+@media(max-width:640px){th,td{padding:6px 5px}ol button{font-size:14px;padding:4px 20px 4px 7px}.miss{right:6px}.answers{padding:10px 14px 12px}}
