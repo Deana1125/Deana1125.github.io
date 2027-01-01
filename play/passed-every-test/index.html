@@ -18,6 +18,7 @@
       <h2>Build your own</h2>
       <p>Start with a correct chip of 527 gates. Change it at random, and keep each change if the tests still pass and the chip is no bigger.</p>
       <div class="row"><label>Test it with <select id="many"><option value="100">100 questions</option><option value="300">300 questions</option><option value="1000" selected>1,000 questions</option><option value="3000">3,000 questions</option><option value="10000">10,000 questions</option></select></label><button id="build">Build a chip</button></div>
+      <label class="tick"><input type="checkbox" id="check"> Check every division 39 times along the way, and go back when one is wrong</label>
       <div><b id="gates"></b> gates left</div>
       <div class="bar"><div id="left"></div></div>
       <p id="state"></p>
@@ -41,7 +42,8 @@
       <tr><td>Random</td><td>10,000</td><td>15 of 20</td><td>0</td></tr>
     </table></div>
     <p>Choosing the questions well helps a lot. A thousand questions taken from earlier mistakes left far fewer errors than a thousand random ones. But give that same list to a new search and it mostly finds new mistakes, ones the list doesn’t cover.</p>
-    <p>What worked was checking every division 39 times along the way, adding some of the mistakes to the test, and going back to the last correct chip. The list alone wasn’t enough.</p>
+    <p>What worked was checking every division 39 times along the way, adding some of the mistakes to the test, and going back to the last correct chip. The list alone wasn’t enough. You can try this with the checkbox above.</p>
+    <p>The check doesn’t have to cover everything. When each of the 39 checks asked 10,000 new random divisions, 19 of 20 chips came out correct. With 1,000 new ones each time it was 3 of 20, and the middle chip had 37 mistakes.</p>
     <p>More effort made it worse. With the same 1,000 random questions, 30,000 changes left 1,025 wrong divisions in the middle chip. Ten million changes left 2,461.</p>
     <p>And the wrong chips hardly saved anything. With 1,000 random questions they ended at 232 gates on average. The chips that were checked along the way ended at 252.</p>
     <h2>Real chips</h2>

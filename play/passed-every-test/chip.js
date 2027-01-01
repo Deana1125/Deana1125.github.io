@@ -61,10 +61,10 @@ function everything(c) {                                            // the chip'
 }
 const mistakes = got => { let n = 0; for (let q = 0; q < ALL; q++) n += got[q] !== answer(q); return n; };
 
-function search(list, rand = Math.random) {
-  const below = n => Math.floor(rand() * n), t = bench(list), d = empty(); let c = textbook(), use = new Uint8Array(MAXN), u2 = new Uint8Array(MAXN);
-  let size = mark(c, use); d.n = c.n;
-  const copy = (to, from) => { to.op.set(from.op); to.a.set(from.a); to.b.set(from.b); to.out.set(from.out); }; copy(d, c);
+function search(list, rand = Math.random, from = textbook()) {
+  const below = n => Math.floor(rand() * n), t = bench(list), d = empty(); let c = empty(), use = new Uint8Array(MAXN), u2 = new Uint8Array(MAXN);
+  const copy = (to, of) => { to.op.set(of.op); to.a.set(of.a); to.b.set(of.b); to.out.set(of.out); to.n = of.n; }; copy(c, from); copy(d, c);
+  let size = mark(c, use);
   let steps = 0;
   return { get chip() { return c; }, get size() { return size; }, get steps() { return steps; }, go(count) {
     for (; count > 0; count--) {
@@ -81,4 +81,17 @@ function search(list, rand = Math.random) {
     }
   } };
 }
-if (typeof module !== "undefined") module.exports = { ALL, answer, question, unpack, textbook, everything, mistakes, search };
+// The search with a full check 39 times along the way. Mistakes join the tests, and a wrong chip is thrown away.
+function* checked(count, steps, rand = Math.random) {
+  const order = Uint16Array.from({ length: ALL }, (_, q) => q), rounds = 40, each = Math.max(1, Math.floor(count / rounds)), on = new Set();
+  for (let i = ALL - 1; i; i--) { const j = Math.floor(rand() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+  const add = good => { const from = Math.floor(rand() * ALL), goal = on.size + each; for (let i = 0; i < ALL && on.size < goal; i++) { const q = order[(i + from) % ALL]; if (good(q)) on.add(q); } };
+  add(() => true); let good = textbook(), s;
+  for (let k = 1; k <= rounds; k++) {
+    s = search([...on], rand, good); s.go(Math.round(steps / rounds));
+    const got = everything(s.chip), wrong = mistakes(got);
+    yield { tests: [...on], got, wrong, size: s.size, part: k / rounds, done: k === rounds };
+    add(wrong ? q => got[q] !== answer(q) : () => true); if (!wrong) good = s.chip;
+  }
+}
+if (typeof module !== "undefined") module.exports = { ALL, answer, question, unpack, textbook, everything, mistakes, search, checked };

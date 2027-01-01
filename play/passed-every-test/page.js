@@ -28,11 +28,11 @@ map.onpointermove = point; map.onpointerdown = point;
 map.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -256, ArrowDown: 256 }[e.key]; if (d && at + d >= 0 && at + d < ALL) { e.preventDefault(); ask(at + d); } };
 
 $("build").onclick = () => {
-  worker?.terminate(); tests = pick(+$("many").value); worker = new Worker("worker.js"); $("build").textContent = "Start over";
+  worker?.terminate(); const count = +$("many").value, check = $("check").checked; tests = check ? [] : pick(count); worker = new Worker("worker.js"); $("build").textContent = "Start over";
   worker.onmessage = ({ data }) => {
-    got = data.got; size = data.size; paint(); ask(at); $("gates").textContent = size; $("left").style.width = size / 5.27 + "%";
-    if (data.done) { $("build").textContent = "Build another"; state(sum()); } else state(`Trying changes, ${Math.round(data.part * 100)}% done. Wrong so far: ${num(wrong)}.`);
+    got = data.got; if (data.tests) tests = data.tests; size = data.size; paint(); ask(at); $("gates").textContent = size; $("left").style.width = size / 5.27 + "%";
+    if (data.done) { $("build").textContent = "Build another"; state(sum()); } else state(check ? `Check ${Math.round(data.part * 40)}: ${wrong ? `${num(wrong)} wrong. Some go on the test, and it goes back to the last correct chip.` : "all correct. Keep it."}` : `Trying changes, ${Math.round(data.part * 100)}% done. Wrong so far: ${num(wrong)}.`);
   };
-  worker.postMessage({ tests, steps: 300000 });
+  worker.postMessage({ tests, count, check, steps: 300000 });
 };
 got = everything(unpack(FIRST)); tests = FIRST.asked; paint(); ask(at); $("gates").textContent = size; $("left").style.width = size / 5.27 + "%"; state(sum());
