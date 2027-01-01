@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "Passed every test",
-      summary: "A small chip that divides. It got 1,000 random test questions right, and it says 234 ÷ 1 is 233. A simple search kept removing parts as long as the tests passed, and a map shows every division the chip now gets wrong. Searching longer made it worse. Build your own in the browser and see how many tests it takes. All simulated.",
+      summary: "A small chip that divides. It got 1,000 random test questions right, and it says 234 ÷ 1 is 233. A simple search kept removing parts as long as the tests passed, and a map shows every division the chip now gets wrong. Searching longer made it worse. There are also two bigger chips that both passed their last 65,536 questions. One of them only got lucky, and you can find out which. All simulated.",
       stack: "C, plain JavaScript",
       image: "projects/passed-every-test.png",
       alt: "A calculator showing 234 divided by 1 is 233, crossed out, next to a map of every division with the wrong ones in red.",
