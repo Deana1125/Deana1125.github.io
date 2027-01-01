@@ -1,0 +1,21 @@
+:root { --ink: #22334a; --soft: #5a6778; --paper: #fbfaf7; --right: #d8e2e9; --red: #c41f1b; --line: #c9d1d8 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 system-ui, sans-serif }
+main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px } h2 { font-size: 1.35rem; line-height: 1.25; margin: 48px 0 8px } p { margin: 0 0 12px; max-width: 66ch } a { color: inherit }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 28px 40px; margin-top: 24px; align-items: start }
+#calc { margin: 0; border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; background: #fff }
+.sum { display: flex; align-items: center; gap: 8px; font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap }
+#calc input { font: inherit; color: inherit; width: 3.3ch; box-sizing: content-box; padding: 2px 4px; border: 0; border-bottom: 2px solid var(--line); background: none; text-align: center; border-radius: 0; appearance: textfield; -moz-appearance: textfield } #calc input::-webkit-inner-spin-button { appearance: none }
+#says { min-width: 3ch } .bad #says { color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px }
+#verdict { margin: 8px 0 0; min-height: 1.55em } .bad #verdict { color: var(--red); font-weight: 600 }
+button, select { font: inherit; min-height: 44px; padding: 6px 16px; border: 1px solid var(--ink); border-radius: 6px; background: none; color: inherit } button { font-weight: 600; cursor: pointer } select { padding: 6px 8px }
+#build { background: var(--ink); color: #fff } :focus-visible { outline: 3px solid #3f7fb5; outline-offset: 2px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 }
+.bar { height: 12px; background: var(--right); border-radius: 3px; overflow: hidden; margin: 4px 0 12px } #left { height: 100%; background: var(--ink) }
+#state { font-weight: 600; min-height: 3.1em }
+figure { margin: 0 } .frame { position: relative } #map { display: block; width: 100%; aspect-ratio: 256 / 255; image-rendering: pixelated; cursor: crosshair; touch-action: pan-y; background: var(--right) }
+#spot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid var(--ink); box-shadow: 0 0 0 2px #fff; border-radius: 50%; pointer-events: none }
+figcaption { font-size: .9rem; color: var(--soft); margin-top: 8px } figcaption i { display: inline-block; width: 11px; height: 11px; margin: 0 5px 0 0 } figcaption span { margin-right: 16px; white-space: nowrap }
+.scroll { overflow-x: auto } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 8px 0 16px } th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line) } th:first-child, td:first-child { text-align: left; padding-left: 0 } th { font-size: .9rem }
+@media (max-width: 760px) { .bench { grid-template-columns: 1fr } main { padding-top: 20px } }

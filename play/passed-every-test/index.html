@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passed every test</title>
+<meta name="description" content="A small chip that divides. It passed 1,000 random tests, and it says 234 ÷ 1 is 233.">
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Passed every test</h1>
+  <p>This simulated chip only has to divide. It answered 1,000 random test questions correctly. Then you ask it for 234 ÷ 1.</p>
+  <div class="bench">
+    <div>
+      <form id="calc">
+        <div class="sum"><input id="a" type="number" min="0" max="255" aria-label="Number to divide"><span>÷</span><input id="b" type="number" min="1" max="255" aria-label="Divide by"><span>=</span><output id="says" for="a b"></output></div>
+        <p id="verdict" role="status"></p>
+      </form>
+      <div class="row"><button id="slip">Show me another mistake</button></div>
+      <h2>Build your own</h2>
+      <p>Start with a correct chip of 527 gates. Change it at random, and keep each change if the tests still pass and the chip is no bigger.</p>
+      <div class="row"><label>Test it with <select id="many"><option value="100">100 questions</option><option value="300">300 questions</option><option value="1000" selected>1,000 questions</option><option value="3000">3,000 questions</option><option value="10000">10,000 questions</option></select></label><button id="build">Build a chip</button></div>
+      <div><b id="gates"></b> gates left</div>
+      <div class="bar"><div id="left"></div></div>
+      <p id="state"></p>
+    </div>
+    <figure>
+      <div class="frame"><canvas id="map" width="256" height="255" tabindex="0" role="img" aria-label="Map of every division. Arrow keys move through it."></canvas><div id="spot"></div></div>
+      <figcaption>Every division there is. The number goes from 0 on the left to 255 on the right, and it is divided by 1 in the top row and 255 in the bottom row. Point at one to ask it.<br><span><i style="background:#22334a"></i>on the test</span><span><i style="background:#c41f1b"></i>wrong</span><span><i style="background:#d8e2e9"></i>right</span></figcaption>
+    </figure>
+  </div>
+  <section>
+    <h2>How many tests are enough?</h2>
+    <p>AI has started designing processors. In December OpenAI showed <a href="https://openai.com/index/voyager/">CPU cores designed by its model</a>, checked in simulation against a reference. How good do the tests have to be when whatever makes the chip keeps going until they pass?</p>
+    <p>There is no AI in this one, only a very simple search. It isn’t trying to cheat either. It removes whatever the tests don’t notice, and random questions rarely divide by a small number. Dividing by 10 or less is 4% of all questions and 55% of the mistakes.</p>
+    <p>Each row is 20 chips, with a million changes each.</p>
+    <div class="scroll"><table>
+      <tr><th>Who picks the questions</th><th>Questions</th><th>Chips with no mistakes</th><th>Wrong divisions, middle chip</th></tr>
+      <tr><td>Random</td><td>1,000</td><td>0 of 20</td><td>1,900</td></tr>
+      <tr><td>Special numbers first, such as 0, 1 and 255</td><td>1,000</td><td>0 of 20</td><td>850</td></tr>
+      <tr><td>Mistakes of earlier chips</td><td>about 1,000</td><td>3 of 20</td><td>78</td></tr>
+      <tr><td>Same, and checked in full along the way</td><td>about 1,000</td><td>18 of 20</td><td>0</td></tr>
+      <tr><td>Random</td><td>10,000</td><td>15 of 20</td><td>0</td></tr>
+    </table></div>
+    <p>Choosing the questions well helps a lot. A thousand questions taken from earlier mistakes left far fewer errors than a thousand random ones. But give that same list to a new search and it mostly finds new mistakes, ones the list doesn’t cover.</p>
+    <p>What worked was checking every division 39 times along the way, adding some of the mistakes to the test, and going back to the last correct chip. The list alone wasn’t enough.</p>
+    <p>More effort made it worse. With the same 1,000 random questions, 30,000 changes left 1,025 wrong divisions in the middle chip. Ten million changes left 2,461.</p>
+    <p>And the wrong chips hardly saved anything. With 1,000 random questions they ended at 232 gates on average. The chips that were checked along the way ended at 252.</p>
+    <h2>Real chips</h2>
+    <p>In 1994 Intel’s Pentium turned out to divide wrongly too. Entries were missing from a table, and about <a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">1 in 9 billion random divisions</a> hit the gap. It cost Intel $475 million.</p>
+    <p>This chip is small enough to ask it everything, all 65,280 questions. A real divider has far too many for that, so engineers also use mathematical proofs. Researchers in Brno <a href="https://ar5iv.labs.arxiv.org/html/2003.02491">shrink circuits with a prover in the loop</a>, which is the grown-up version of the row that worked.</p>
+    <p>All of this is simulated, with one kind of chip and one kind of search. An AI that designs chips may fail in other ways. Counting gates is also only a rough stand-in for size.</p>
+  </section>
+</main>
+<script src="chip.js"></script>
+<script src="first.js"></script>
+<script src="page.js"></script>
+</html>
