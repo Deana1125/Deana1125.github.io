@@ -37,6 +37,28 @@
       <p id="tally"></p>
     </div>
   </section>
+  <section class="hour">
+    <h2>Now leave it alone for an hour</h2>
+    <p>Most Wi-Fi is fine most of the time. Pick how good yours is, and count how often the robot has to be picked up. No cats this time.</p>
+    <div class="picks">
+      <label>The Wi-Fi drops <select id="often"><option value="5">every 5 seconds</option><option value="60" selected>once a minute</option><option value="300">every 5 minutes</option><option value="1800">every half hour</option></select></label>
+      <label>for <select id="len"><option value="0.2">0.2 seconds</option><option value="0.5">half a second</option><option value="1" selected>1 second</option><option value="2">2 seconds</option></select></label>
+      <label>on a <select id="floor"><option value="12.5" selected>smooth floor</option><option value="25">bumpy floor</option></select></label>
+      <button id="hourgo">Roll for an hour</button>
+    </div>
+    <svg id="hours" viewBox="0 0 920 196" role="img" aria-label="Timeline of an hour: falls with balance in the next room and on the robot" aria-describedby="hoursay"></svg>
+    <p class="key"><span><i class="fall"></i>a fall</span><span><i class="quiet"></i>the Wi-Fi drops</span></p>
+    <p id="hoursay" role="status"></p>
+    <h3>Good Wi-Fi doesn’t save the balance</h3>
+    <p>You might expect a drop now and then to be harmless. With one drop a minute on a smooth floor, a silence of a second knocked the robot over about half the time. To be left alone it needs drops shorter than about a tenth of a second.</p>
+    <div class="scroll"><table>
+      <tr><th>Falls per hour, one drop a minute</th><th>no drops</th><th>0.1 s</th><th>0.2 s</th><th>0.5 s</th><th>1 s</th><th>2 s</th></tr>
+      <tr><td>Balance next door, smooth floor</td><td>0</td><td>0.1</td><td>0.8</td><td>11</td><td>28</td><td>49</td></tr>
+      <tr><td>Balance next door, bumpy floor</td><td>11</td><td>11</td><td>13</td><td>25</td><td>42</td><td>60</td></tr>
+      <tr><td>Balance on the robot, bumpy floor</td><td></td><td></td><td></td><td></td><td></td><td>0.2</td></tr>
+    </table></div>
+    <p>The eyes are a different story. On 960 drives past a cat, with a 2-second drop about once a minute, robots with big eyes next door bumped 26% of the cats, against 24% on perfect Wi-Fi and 35% for small eyes on the robot. At that rate, moving the eyes out is clearly worth it.</p>
+  </section>
   <section>
     <h2>Balance has to stay on the robot. Its eyes can move out.</h2>
     <p>Big robot brains are heavy and hungry, so running them on a server in another room or building is tempting. Some robot makers do it, and <a href="https://newsletter.semianalysis.com/p/a-brain-too-big-to-carry-on-device">one moved everything back onto the robot</a> after uneven home Wi-Fi caused trouble. So what does a bad connection do to each part of the job? Every version of this simulated robot made the same 240 drives past the same cats.</p>
@@ -72,10 +94,11 @@
     </table></div>
     <p>Stopping is safest, partly because a parked robot doesn’t run into much. For something carrying hot coffee that could still be the right choice.</p>
     <h3>What this can’t tell you</h3>
-    <p>This is a simulation with small networks trained on drawn pictures. The cats are hard on purpose. Some step out too late for anyone, and even a robot with perfect eyes bumped into 8% of them. A silence came about 5 seconds after the last one ended, which is a very bad connection. In a <a href="https://pages.cs.wisc.edu/~suman/pubs/wise.pdf">2013 study of 30 homes</a>, Wi-Fi was poor about 2% of the time it was in use.</p>
+    <p>This is a simulation with small networks trained on drawn pictures. The cats are hard on purpose. Some step out too late for anyone, and even a robot with perfect eyes bumped into 8% of them. In the other tables, a silence came about 5 seconds after the last one ended, which is a very bad connection. In a <a href="https://pages.cs.wisc.edu/~suman/pubs/wise.pdf">2013 study of 30 homes</a>, Wi-Fi was poor about 2% of the time it was in use.</p>
   </section>
 </main>
 <script src="eyes.js"></script>
 <script src="robot.js"></script>
 <script src="page.js"></script>
+<script src="hour.js"></script>
 </html>

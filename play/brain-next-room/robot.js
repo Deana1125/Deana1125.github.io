@@ -101,4 +101,27 @@ const move = ([, v, t, w], u) => {
 };
 const after = (s, u) => { const d = move(s, u); return s.map((v, i) => v + DT * d[i]); };
 const push = (s, goal) => clip(-(K[1] * (s[1] - goal) + K[2] * s[2] + K[3] * s[3]), -120, 120);
-if (typeof module !== "undefined") module.exports = { look, ask, move, push, after };
+
+// A long drive without cats, only balance: the loop of nextroom/robot.py with the brain next door or on board.
+// After a fall it is put back on its wheels, once the link is up again. Call the result with a number of seconds to roll on.
+function longDrive({ remote, gap, every, shove, speed = 1 }, rand = Math.random) {
+  const D = 10, fresh = () => [0, speed, 0, 0];
+  const out = { time: 0, falls: [], silences: [] };
+  const bell = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(6.283185 * rand());
+  let s, mind, sent, moves, at, quiet = 0;
+  const up = () => { s = mind = fresh(); sent = Array(D).fill(s); moves = Array(D).fill(0); at = 0; }; up();
+  return seconds => {
+    for (let i = Math.round(seconds / DT); i > 0; i--) {
+      quiet = Math.max(0, quiet - DT);
+      if (gap && quiet <= 1e-6 && rand() < DT / every) { quiet = gap; out.silences.push(out.time); }
+      if (remote && quiet <= 1e-6) { mind = sent[at]; for (let k = 0; k < D; k++) mind = after(mind, moves[(at + k) % D]); }
+      const u = push(remote ? mind : s, speed), kick = rand() < DT ? shove * bell() / DT * .1 : 0;
+      sent[at] = s; moves[at] = u; at = (at + 1) % D;
+      s = after(s, u + kick); if (remote) mind = after(mind, u).map(v => clip(v, -200, 200));
+      out.time += DT;
+      if (Math.abs(s[2]) > .8) { out.falls.push(out.time); quiet = 0; up(); }
+    }
+    return out;
+  };
+}
+if (typeof module !== "undefined") module.exports = { look, ask, move, push, after, longDrive };

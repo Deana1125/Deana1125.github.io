@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "Brain in the next room",
-      summary: "Should a robot carry its brain, or leave it on a computer in the next room? This one rolls down a hallway, and you can cut its Wi-Fi, shove it, or send in a cat. If its sense of balance is next door, it falls over. Its eyes can live there: a bigger network over Wi-Fi saw more cats than a small one on the robot, until the silences got to about 2 seconds. What worked well was slowing down whenever the Wi-Fi goes quiet. All simulated.",
+      summary: "Should a robot carry its brain, or leave it on a computer in the next room? This one rolls down a hallway, and you can cut its Wi-Fi, shove it, or send in a cat. If its sense of balance is next door, it falls over. Its eyes can live there: a bigger network over Wi-Fi saw more cats than a small one on the robot, until the silences got to about 2 seconds. You can also leave it alone for an hour: with balance next door and one 1-second drop a minute, it falls about 28 times. All simulated.",
       stack: "PyTorch, SciPy, plain JavaScript",
       image: "projects/brain-next-room.png",
       alt: "A two-wheeled robot carrying a cup leans back to stop in front of an orange cat. Dots link it to a computer in the next room, labelled eyes.",

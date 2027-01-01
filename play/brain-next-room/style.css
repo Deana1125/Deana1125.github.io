@@ -22,3 +22,10 @@ input[type=range] { vertical-align: middle; accent-color: var(--robot) } input {
 th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line) } th:first-child, td:first-child { text-align: left; padding-left: 0 } th { font-weight: 600; font-size: .9rem }
 .worst { color: var(--off); font-weight: 600 }
 @media (max-width: 640px) { .desk { grid-template-columns: 1fr } main { padding-top: 20px } .stage { margin: 0 -20px } #scene { border-radius: 0 } #say { padding: 0 20px } }
+.picks { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 14px }
+select { font: inherit; min-height: 42px; padding: 4px 8px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: inherit } select:focus-visible { outline: 3px solid var(--robot); outline-offset: 2px }
+#hourgo { touch-action: manipulation; background: var(--robot); border-color: var(--robot); color: #fff }
+#hours { display: block; width: 100%; height: 196px } #hours text { fill: var(--ink); font-size: 16px } #hours .tick { fill: var(--soft); font-size: 14px }
+.road { fill: var(--wall) } .fall { fill: var(--off); background: var(--off) } .quiet { fill: var(--soft); background: var(--soft) } .now { stroke: var(--ink) }
+.key { display: flex; gap: 20px; color: var(--soft); font-size: .9rem } .key i { display: inline-block; margin-right: 8px; vertical-align: middle } .key .fall { width: 3px; height: 18px } .key .quiet { width: 1px; height: 9px }
+#hoursay { min-height: 1.6em; font-weight: 600 }
