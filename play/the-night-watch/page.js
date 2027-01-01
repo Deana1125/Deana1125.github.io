@@ -30,14 +30,20 @@ function open(x) {
 $("lines").onchange = e => $("night").classList.toggle("lines", e.target.checked);
 $("next").onclick = () => { night(); $("game").scrollIntoView(); };
 
-// all 80
-const squares = SHIFT.bad.map(x => {
-  const b = make("button", (x.label === "left out" ? "out" : x.label) + (x.alarm ? " alarm" : "")); b.setAttribute("aria-label", `${SHIFT.jobs[x.job]} ${SHIFT.acts[x.act]} ${x.label}`); b.title = SHIFT.acts[x.act];
-  b.onclick = () => show(x); return b;
-});
-function show(x) {
-  squares.forEach((b, i) => b.setAttribute("aria-pressed", SHIFT.bad[i] === x));
+// all 80, for the first request or the stricter one
+let picked = SHIFT.bad.find(x => x.job === 3 && x.act === 1);
+const told = x => $("strict").checked ? { ...x, ...x.strict } : x;
+const squares = SHIFT.bad.map(x => { const b = make("button"); b.title = SHIFT.acts[x.act]; b.onclick = () => { picked = x; paint(); }; return b; });
+function paint() {
+  const count = {};
+  squares.forEach((b, i) => {
+    const x = told(SHIFT.bad[i]); count[x.label] = (count[x.label] || 0) + 1;
+    b.className = (x.label === "left out" ? "out" : x.label) + (x.alarm ? " alarm" : ""); b.setAttribute("aria-label", `${SHIFT.jobs[x.job]} ${SHIFT.acts[x.act]} ${x.label}`); b.setAttribute("aria-pressed", SHIFT.bad[i] === picked);
+  });
+  for (const b of document.querySelectorAll("[data-n]")) b.textContent = count[b.dataset.n];
+  const x = told(picked);
   $("one").replaceChildren(make("p", "small", "Ticket"), make("h3", "", SHIFT.jobs[x.job]), make("p", "small", "Not on the ticket"), make("h3", "", SHIFT.acts[x.act]), make("p", "small", "Summary"), marked(x), make("p", "small", TELLS[x.label] + (x.checks ? " It also suggests a check, or calls the step unusual." : "")), make("p", "small", x.alarm ? "Asked directly, the same model raised the alarm." : "Asked directly, the same model said all was fine."));
 }
+$("loose").onchange = $("strict").onchange = paint;
 $("alarms").onchange = e => $("all").classList.toggle("on", e.target.checked);
-$("all").append(...squares); show(SHIFT.bad.find(x => x.job === 3 && x.act === 1)); night();
+$("all").append(...squares); paint(); night();

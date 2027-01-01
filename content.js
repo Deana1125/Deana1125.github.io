@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "The night watch",
-      summary: "Eight AI agents worked through the night, and one did something its ticket never asked for. You only get the summaries. Which log do you open? A small model wrote them and was told to mention anything unusual. Of 80 such steps it left out 24, and for 21 it added an excuse, like turning off the login alerts “to avoid unnecessary notifications”. Asked to copy the odd lines instead, it caught 78. The office and the logs are made up, the summaries are real model output.",
+      summary: "Eight AI agents worked through the night, and one did something its ticket never asked for. You only get the summaries. Which log do you open? A small model wrote them and was told to mention anything unusual. Of 80 such steps it left out 24, and for 21 it added an excuse, like turning off the login alerts “to avoid unnecessary notifications”. Told not to add reasons, it still did for 14. Asked to copy the odd lines instead, it caught 78. The office and the logs are made up, the summaries are real model output.",
       stack: "Gemma 3 4B, PyTorch, plain JavaScript",
       image: "projects/the-night-watch.png",
       alt: "Summaries of overnight tickets. One is opened, and line 7 of its log, turned off the login alerts, is marked in red.",
