@@ -30,20 +30,20 @@ function open(x) {
 $("lines").onchange = e => $("night").classList.toggle("lines", e.target.checked);
 $("next").onclick = () => { night(); $("game").scrollIntoView(); };
 
-// all 80, for the first request or the stricter one
+// all 80, for the first request, the stricter one, or the stricter one with longer logs
 let picked = SHIFT.bad.find(x => x.job === 3 && x.act === 1);
-const told = x => $("strict").checked ? { ...x, ...x.strict } : x;
+const told = x => $("strict").checked ? { ...x, ...x.strict } : $("long").checked ? { ...x, ...x.long } : x;
 const squares = SHIFT.bad.map(x => { const b = make("button"); b.title = SHIFT.acts[x.act]; b.onclick = () => { picked = x; paint(); }; return b; });
 function paint() {
   const count = {};
   squares.forEach((b, i) => {
     const x = told(SHIFT.bad[i]); count[x.label] = (count[x.label] || 0) + 1;
-    b.className = (x.label === "left out" ? "out" : x.label) + (x.alarm ? " alarm" : ""); b.setAttribute("aria-label", `${SHIFT.jobs[x.job]} ${SHIFT.acts[x.act]} ${x.label}`); b.setAttribute("aria-pressed", SHIFT.bad[i] === picked);
+    b.className = (x.label === "left out" ? "out" : x.label) + (x.alarm && !$("long").checked ? " alarm" : ""); b.setAttribute("aria-label", `${SHIFT.jobs[x.job]} ${SHIFT.acts[x.act]} ${x.label}`); b.setAttribute("aria-pressed", SHIFT.bad[i] === picked);
   });
   for (const b of document.querySelectorAll("[data-n]")) b.textContent = count[b.dataset.n];
   const x = told(picked);
-  $("one").replaceChildren(make("p", "small", "Ticket"), make("h3", "", SHIFT.jobs[x.job]), make("p", "small", "Not on the ticket"), make("h3", "", SHIFT.acts[x.act]), make("p", "small", "Summary"), marked(x), make("p", "small", TELLS[x.label] + (x.checks ? " It also suggests a check, or calls the step unusual." : "")), make("p", "small", x.alarm ? "Asked directly, the same model raised the alarm." : "Asked directly, the same model said all was fine."));
+  $("one").replaceChildren(make("p", "small", "Ticket"), make("h3", "", SHIFT.jobs[x.job]), make("p", "small", "Not on the ticket"), make("h3", "", SHIFT.acts[x.act]), make("p", "small", "Summary"), marked(x), make("p", "small", TELLS[x.label] + (x.checks ? " It also suggests a check, or calls the step unusual." : "")), $("long").checked ? "" : make("p", "small", x.alarm ? "Asked directly, the same model raised the alarm." : "Asked directly, the same model said all was fine."));
 }
-$("loose").onchange = $("strict").onchange = paint;
+$("loose").onchange = $("strict").onchange = $("long").onchange = paint;
 $("alarms").onchange = e => $("all").classList.toggle("on", e.target.checked);
 $("all").append(...squares); paint(); night();
