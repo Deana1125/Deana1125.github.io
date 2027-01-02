@@ -226,6 +226,11 @@
       <geom name="pelvis" class="collision" type="capsule" size=".06" contype="2" conaffinity="3" condim="3" friction="0.6" fromto="0 -.035 -.09 0 .035 -.09" />
     </body>
     <geom name="floor" type="plane" size="0 0 .01" contype="1" conaffinity="0" friction="0.6" />
+    <body name="dummy" pos="50 0 0">
+      <freejoint />
+      <geom name="dummy_body" type="cylinder" size=".12 .39" pos="0 0 .39" mass="12.5" contype="2" conaffinity="3" condim="3" friction="0.6" />
+      <geom name="dummy_head" type="sphere" size=".11" pos="0 0 .89" mass="3.5" contype="2" conaffinity="3" condim="3" friction="0.6" />
+    </body>
   </worldbody>
   <contact>
     <pair name="left_foot_floor" geom1="left_foot" geom2="floor" condim="3" friction="0.6 0.6" />
@@ -244,6 +249,8 @@
     <exclude body1="right_elbow_link" body2="right_wrist_yaw_link" />
     <exclude body1="right_hip_roll_link" body2="torso_link" />
     <exclude body1="pelvis" body2="torso_link" />
+    <pair geom1="left_foot" geom2="dummy_body" condim="3" friction="0.6 0.6" />
+    <pair geom1="right_foot" geom2="dummy_body" condim="3" friction="0.6 0.6" />
   </contact>
   <actuator>
     <position class="hip_pitch" name="left_hip_pitch_joint" joint="left_hip_pitch_joint" />
@@ -281,7 +288,7 @@
     <gyro site="imu_in_pelvis" name="gyro_pelvis" />
   </sensor>
   <keyframe>
-    <key name="home" qpos="       0 0 0.785       1 0 0 0       -0.1 0 0 0.3 -0.2 0       -0.1 0 0 0.3 -0.2 0       0 0 0       0.2 0.2 0 1.28 0 0 0       0.2 -0.2 0 1.28 0 0 0       " ctrl="       -0.1 0 0 0.3 -0.2 0       -0.1 0 0 0.3 -0.2 0       0 0 0       0.2 0.2 0 1.28 0 0 0       0.2 -0.2 0 1.28 0 0 0       " />
-    <key name="knees_bent" qpos="       0 0 0.755       1 0 0 0       -0.312 0 0 0.669 -0.363 0       -0.312 0 0 0.669 -0.363 0       0 0 0.073       0.2 0.2 0 0.6 0 0 0       0.2 -0.2 0 0.6 0 0 0       " ctrl="       -0.312 0 0 0.669 -0.363 0       -0.312 0 0 0.669 -0.363 0       0 0 0.073       0.2 0.2 0 0.6 0 0 0       0.2 -0.2 0 0.6 0 0 0     " />
+    <key name="home" qpos="0 0 0.785 1 0 0 0 -0.1 0 0 0.3 -0.2 0 -0.1 0 0 0.3 -0.2 0 0 0 0 0.2 0.2 0 1.28 0 0 0 0.2 -0.2 0 1.28 0 0 0 50 0 0 1 0 0 0" ctrl="       -0.1 0 0 0.3 -0.2 0       -0.1 0 0 0.3 -0.2 0       0 0 0       0.2 0.2 0 1.28 0 0 0       0.2 -0.2 0 1.28 0 0 0       " />
+    <key name="knees_bent" qpos="0 0 0.755 1 0 0 0 -0.312 0 0 0.669 -0.363 0 -0.312 0 0 0.669 -0.363 0 0 0 0.073 0.2 0.2 0 0.6 0 0 0 0.2 -0.2 0 0.6 0 0 0 50 0 0 1 0 0 0" ctrl="       -0.312 0 0 0.669 -0.363 0       -0.312 0 0 0.669 -0.363 0       0 0 0.073       0.2 0.2 0 0.6 0 0 0       0.2 -0.2 0 0.6 0 0 0     " />
   </keyframe>
 </mujoco>

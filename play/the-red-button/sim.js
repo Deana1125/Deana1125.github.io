@@ -14,19 +14,29 @@ export class Robot {
     const { m } = this;
     this.nu = m.nu; this.stride = m.actuator_gainprm.length / m.nu; this.bias = m.actuator_biasprm.length / m.nu;
     this.kp = Array.from({ length: 29 }, (_, j) => m.actuator_gainprm[j * this.stride]);
-    this.kd = Array.from(m.dof_damping.slice(6));
-    for (let j = 6; j < m.nv; j++) m.dof_damping[j] = LIMP;
-    this.home = Array.from(m.key_qpos.slice(m.nq + 7, 2 * m.nq));
+    this.kd = Array.from(m.dof_damping.slice(6, 35));
+    for (let j = 6; j < 35; j++) m.dof_damping[j] = LIMP;
+    this.home = Array.from(m.key_qpos.slice(m.nq + 7, m.nq + 36));
     this.names = Array.from({ length: m.ngeom }, (_, i) => m.geom(i).name);
+    this.body = this.names.indexOf('dummy_body'); // geoms before this one are floor and robot
+    this.dummy = m.body('dummy').id;
     this.site = m.site('imu_in_pelvis').id;
     this.reset();
   }
   reset() {
     this.mj.mj_resetDataKeyframe(this.m, this.d, 1);
     this.last = new Float64Array(29); this.phase = [0, Math.PI]; this.hits = new Float64Array(this.m.ngeom);
-    this.power(1, 1); this.stop = null;
+    this.power(1, 1); this.stop = null; this.bump = 0;
     this.mj.mj_forward(this.m, this.d);
   }
+  // Stand the dummy next to the robot, as the robot sees it, in meters.
+  place(ahead, left) {
+    const { qpos: q, qvel: v, xmat: R } = this.d, n = Math.hypot(R[9], R[12]), x = R[9] / n, y = R[12] / n;
+    [q[0] + ahead * x - left * y, q[1] + ahead * y + left * x, 0, 1, 0, 0, 0].forEach((a, i) => { q[36 + i] = a; });
+    for (let i = 35; i < 41; i++) v[i] = 0;
+    this.mj.mj_forward(this.m, this.d);
+  }
+  get knocked() { return this.d.xmat[this.dummy * 9 + 8] < 0.7; }
   power(kp, kd = 0) {
     const g = this.m.actuator_gainprm, b = this.m.actuator_biasprm;
     for (let j = 0; j < 29; j++) {
@@ -67,8 +77,10 @@ export class Robot {
       const list = d.contact, vel = d.efc_vel;
       for (let c = 0; c < n; c++) {
         const con = list.get(c), a = con.geom1, b = con.geom2, at = con.efc_address; con.delete?.();
-        if (this.names[a] !== 'floor' || this.names[b].endsWith('foot') || at < 0) continue;
+        if (at < 0) continue;
         const v = -(vel[at] + vel[at + 1] + vel[at + 2] + vel[at + 3]) / 4;
+        if (a >= this.body || b >= this.body) { if (a && b && v > this.bump) this.bump = v; continue; }
+        if (a || this.names[b].endsWith('foot')) continue; // geom 0 is the floor
         if (v > this.hits[b]) this.hits[b] = v;
       }
       list.delete?.();

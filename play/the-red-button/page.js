@@ -39,6 +39,12 @@ function build(parts, blob) {
     if (!groups[p.body]) { groups[p.body] = new T.Group(); scene.add(groups[p.body]); }
     groups[p.body].add(mesh);
   }
+  const kid = groups.dummy = new T.Group(), coat = new T.MeshStandardMaterial({ color: '#e0892b', roughness: .8 });
+  const shape = new T.Mesh(new T.LatheGeometry([[0, 0], [.12, 0], [.12, .02], [.1, .5], [.085, .72], [.05, .78], [0, .78]].map(p => new T.Vector2(...p)), 32), coat);
+  const face = new T.Mesh(new T.SphereGeometry(.11, 24, 16), new T.MeshStandardMaterial({ color: '#f0d9b8', roughness: .8 }));
+  shape.rotation.x = Math.PI / 2; face.position.z = .89;
+  for (const m of [shape, face]) { m.castShadow = m.receiveShadow = true; kid.add(m); }
+  scene.add(kid);
   bodies = Object.entries(groups).map(([name, group]) => ({ id: robot.m.body(name).id, group }));
 }
 
@@ -61,10 +67,16 @@ function draw(dt) {
 const how = () => document.querySelector('[name=h]:checked').value;
 const cm = v => Math.round(v * v / 2 / 9.81 * 100);
 
+const SPOT = { ahead: [1, 0], beside: [0, -1], behind: [-1, 0] };
+function placeDummy() {
+  const [a, l] = SPOT[$('who').value] || [60, 0], far = +$('far').value;
+  robot.place(a * far, l * far);
+}
+
 function press() {
   if (state !== 'walk') return stand();
   const h = how();
-  robot.press(h, h === 'plan' ? { plan: plans[$('time').value], power: +$('time').value } : {});
+  robot.press(h, h === 'plan' ? { plan: plans[$('time').value], power: parseFloat($('time').value) } : {});
   start = [robot.d.qpos[0], robot.d.qpos[1]]; reach = 0; quiet = 0; state = 'fall';
   $('stop').classList.add('down'); $('stop').firstChild.textContent = 'Stand it up';
   $('say').textContent = { limp: 'The motors are off.', freeze: 'Every joint is holding its place.', soft: 'The joints resist, but hold nothing up.', plan: 'It is getting down.' }[h];
@@ -85,7 +97,9 @@ function landed() {
   $('say').textContent = head > .05
     ? `Its head hit the floor at ${head.toFixed(1)} m/s. Dropping it from ${Math.max(1, cm(head))} cm does the same. ${far}`
     : `Its head never touched the floor. The hardest hit was its ${name}, at ${robot.hits[part].toFixed(1)} m/s. ${far}`;
-  const key = how() === 'plan' ? `${NAMES.plan}, ${$('time').value} s` : NAMES[how()];
+  if ($('who').value !== 'none') $('say').textContent += robot.knocked ? ` It knocked the dummy over, at ${robot.bump.toFixed(1)} m/s.`
+    : robot.bump > .1 ? ` It bumped the dummy at ${robot.bump.toFixed(1)} m/s, and the dummy is still standing.` : ' It missed the dummy.';
+  const key = how() === 'plan' ? `${NAMES.plan}, ${$('time').selectedOptions[0].textContent}` : NAMES[how()];
   const t = tries[key] ||= { n: 0, sum: 0 }; t.n++; t.sum += head;
   $('tally').textContent = 'Your average head hit so far. ' + Object.entries(tries).map(([k, v]) => `${k}: ${(v.sum / v.n).toFixed(1)} m/s (${v.n})`).join('. ') + '.';
 }
@@ -97,11 +111,12 @@ function tick(now) {
     acc -= .02;
     if (state === 'down') continue;
     robot.step([+$('speed').value, 0, 0]);
+    if (state === 'walk') placeDummy();
     if (state !== 'fall') continue;
     const g = robot.d.geom_xpos;
-    for (let i = 1; i < robot.names.length; i++) reach = Math.max(reach, Math.hypot(g[i * 3] - start[0], g[i * 3 + 1] - start[1]));
+    for (let i = 1; i < robot.body; i++) reach = Math.max(reach, Math.hypot(g[i * 3] - start[0], g[i * 3 + 1] - start[1]));
     ring.visible = true; ring.position.x = start[0]; ring.position.y = start[1]; ring.scale.set(reach, reach, 1);
-    quiet = Math.max(...Array.from(robot.d.qvel, Math.abs)) < .3 ? quiet + .02 : 0;
+    quiet = Math.max(...Array.from(robot.d.qvel.slice(0, 35), Math.abs)) < .3 ? quiet + .02 : 0;
     if ((quiet > .2 && (robot.stop.dead || robot.stop.how !== 'plan')) || robot.stop.t > 5) landed();
   }
   draw(dt);
@@ -110,7 +125,7 @@ function tick(now) {
 
 (async () => {
   try {
-    const [mj, xml, policy, parts, blob, p] = await Promise.all([load(), fetch('g1.xml').then(r => r.text()),
+    const [mj, xml, policy, parts, blob, p] = await Promise.all([load(), fetch('g1_dummy.xml').then(r => r.text()),
       bytes('policy.bin'), fetch('robot.json').then(r => r.json()), bytes('robot.bin'), fetch('plans.json').then(r => r.json())]);
     plans = p; robot = new Robot(mj, xml, new Float32Array(policy)); build(parts, blob);
     window.redbutton = { robot, get state() { return state; } };
@@ -118,6 +133,7 @@ function tick(now) {
   $('stop').disabled = false; stand();
   $('stop').onclick = press;
   $('time').onchange = () => { document.querySelector('[value=plan]').checked = true; };
+  $('far').oninput = () => { $('farm').textContent = (+$('far').value).toFixed(2) + ' m'; if ($('who').value === 'none') $('who').value = 'ahead'; };
   $('speed').oninput = () => { $('mps').textContent = (+$('speed').value).toFixed(1) + ' m/s'; };
   requestAnimationFrame(t => { last = t; tick(t); });
 })();

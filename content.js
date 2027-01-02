@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "The red button",
-      summary: "Every factory machine has a big red button that makes it stop. Press it on a walking humanoid robot and the robot falls over. So what should the button do? Cutting the power turned out not to be the worst idea. Freezing every joint was: the robot tipped over like a ladder and its head hit the floor in 94% of 200 presses, against 45% without power. Giving it half a second to get down before the power goes off brought that to 4%. The robot is simulated and walks in your browser, with the button next to it.",
+      summary: "Every factory machine has a big red button that makes it stop. Press it on a walking humanoid robot and the robot falls over. So what should the button do? Cutting the power turned out not to be the worst idea. Freezing every joint was: the robot tipped over like a ladder and its head hit the floor in 93% of 1,000 presses, against 41% without power. Giving it half a second to get down before the power goes off brought that to 5%. Then a child-sized dummy stood in front of it, and the same trick bumped into the dummy twice as often. The robot is simulated and walks in your browser, with the button next to it.",
       stack: "MuJoCo, Python, WebAssembly, three.js",
       image: "projects/the-red-button.png",
       alt: "A humanoid robot tipping over in an empty hall, with a yellow circle on the floor for how far it reaches and a large red stop button.",
