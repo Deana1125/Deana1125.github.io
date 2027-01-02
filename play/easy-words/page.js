@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), { answers, table } = DATA;
+const $ = id => document.getElementById(id), { answers, table, unsure, cost } = DATA;
 const NAMES = { rename: "Rename a variable", fix: "Fix the typos", code: "Write code", math: "Solve a problem", explain: "Explain something", chinese: "Explain it in Chinese", story: "Start a story", poem: "Write a poem", all: "All of them" };
 const isCode = k => k === "rename" || k === "code", el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const show = w => w.trim() ? `“${w.trim()}”` : w.includes("\n") ? "a new line" : "a space";
@@ -24,16 +24,27 @@ sheet();
 // 2. The race, played back from measured seconds. Every check by the big model gets the same share of the time.
 const racers = answers.filter(a => a.race); let frame;
 racers.forEach((a, i) => $("which").append(new Option(`${NAMES[a.kind]} ${racers.slice(0, i + 1).filter(b => b.kind === a.kind).length}`, i)));
-$("which").value = Math.max(0, racers.findIndex(a => a.kind === "fix"));
-function steps(a) { const s = [1]; while (s.at(-1) < a.t.length) { let j = s.at(-1); const end = Math.min(j + 8, a.t.length - 1); while (j < end && a.s[j] === "1") j++; s.push(j + 1); } return s; }
-function ready() { cancelAnimationFrame(frame); $("go").textContent = "Start the race"; const a = racers[$("which").value]; $("race").className = isCode(a.kind) ? "code" : ""; for (const x of ["la", "lb", "ta", "tb"]) { $(x).textContent = ""; $(x).className = x[0] === "l" ? "lane" : ""; } }
+$("which").value = racers.findLastIndex(a => a.kind === "explain" && a.race[1] > a.race[0]);
+// Every time the big model runs: how many guesses it read and how many were right. Stops guessing below the limit (in percent), like write() in scripts/guess.py.
+function plan(a, limit) {
+  const all = []; let j = 1;
+  while (j < a.t.length) {
+    const room = Math.min(8, a.t.length - j - 1); let n = 0, tried = 0, right = 0;
+    while (n < room) { tried++; n++; if (+a.p.substr(2 * (j + n - 1), 2) < limit) { if (n === 1) n = 0; break; } }
+    while (right < n && a.s[j + right] === "1") right++;
+    all.push({ from: j, n, tried, right }); j += right + 1;
+  }
+  return all;
+}
+const steps = (a, limit) => [1, ...plan(a, limit).map(r => r.from + r.right + 1)];
+function ready() { cancelAnimationFrame(frame); $("go").textContent = "Start the race"; const a = racers[$("which").value]; $("race").className = isCode(a.kind) ? "code" : ""; for (const x of ["la", "lb", "lc", "ta", "tb", "tc"]) { $(x).textContent = ""; $(x).className = x[0] === "l" ? "lane" : ""; } }
 $("which").onchange = ready; ready();
 $("go").onclick = () => {
-  ready(); $("go").textContent = "Start again"; const a = racers[$("which").value], s = steps(a), t0 = performance.now(), had = [0, 0];
-  const lanes = [["la", "ta", a.race[0], f => Math.min(a.t.length, 1 + Math.floor(f * (a.t.length - 1)))], ["lb", "tb", a.race[1], f => s[Math.min(s.length - 1, Math.floor(f * (s.length - 1)))]]];
+  ready(); $("go").textContent = "Start again"; const a = racers[$("which").value], t0 = performance.now(), had = [0, 0, 0], ends = [null, steps(a, 0), steps(a, 70)];
+  const lanes = [["la", "ta", a.race[0], f => Math.min(a.t.length, 1 + Math.floor(f * (a.t.length - 1)))], ...[1, 2].map(i => [["lb", "lc"][i - 1], ["tb", "tc"][i - 1], a.race[i], f => ends[i][Math.floor(f * (ends[i].length - 1))]])];
   const tick = now => {
     const t = (now - t0) / 1000;
-    lanes.forEach(([l, c, secs, upto], i) => { const f = Math.min(1, t / secs), n = upto(f); while (had[i] < n) { const w = a.t[had[i]], guessed = i && a.s[had[i]] === "1" && !s.includes(had[i] + 1); $(l).append(guessed ? el("i", w) : document.createTextNode(w)); had[i]++; $(l).scrollTop = 1e6; } $(c).textContent = Math.min(t, secs).toFixed(1) + " s"; if (f === 1) $(c).className = "done"; });
+    lanes.forEach(([l, c, secs, upto], i) => { const f = Math.min(1, t / secs), n = upto(f); while (had[i] < n) { const w = a.t[had[i]], guessed = i && a.s[had[i]] === "1" && !ends[i].includes(had[i] + 1); $(l).append(guessed ? el("i", w) : document.createTextNode(w)); had[i]++; $(l).scrollTop = 1e6; } $(c).textContent = Math.min(t, secs).toFixed(1) + " s"; if (f === 1) $(c).className = "done"; });
     if (t < Math.max(...a.race)) frame = requestAnimationFrame(tick);
   };
   frame = requestAnimationFrame(tick);
@@ -57,5 +68,25 @@ function play() {
 }
 $("next").onclick = play; play();
 
-// 4. The table
+// 4. Stopping when unsure
+const ms = (row, n) => row[Object.keys(row).map(Number).sort((x, y) => x - y).find(k => k >= n)];
+function stops() {
+  const a = answers[$("what").value], limit = +$("sure").value, runs = plan(a, limit), bits = [el("b", a.t[0])]; let made = 0, lost = 0, time = 0;
+  runs.forEach((r, i) => {
+    const miss = r.n - r.right; made += r.tried; lost += r.tried - r.right;
+    time += ms(cost.big, r.n + 1) + (r.tried ? ms(cost.small, i ? 2 : 1) + (r.tried - 1) * ms(cost.small, 1) : 0);
+    bits.push(a.t.slice(r.from, r.from + r.right).join(""));
+    if (r.tried > r.n) bits.push(el("i", "·"));
+    if (miss) bits.push(a.sw[r.from + r.right][0] === " " ? " " : "", el("s", a.sw[r.from + r.right].trim() || "␣"), el("i", "·".repeat(miss - 1)));
+    bits.push(el("b", a.t[r.from + r.right]));
+  });
+  $("waste").className = isCode(a.kind) ? "code" : ""; $("waste").replaceChildren(...bits);
+  $("level").textContent = limit ? limit + "% sure" : "never stop"; $("made").textContent = made; $("lost").textContent = lost; $("ran").textContent = runs.length;
+  $("fast").textContent = ((a.t.length - 1) * ms(cost.big, 1) / time).toFixed(2) + "×";
+}
+answers.forEach((a, i) => $("what").append(new Option(`${NAMES[a.kind]} ${answers.slice(0, i + 1).filter(b => b.kind === a.kind).length}`, i)));
+$("what").value = answers.findIndex(a => a.kind === "story"); $("what").onchange = $("sure").oninput = stops; stops();
+for (const [k, ...x] of unsure) { const tr = el("tr"); tr.append(el("td", NAMES[k]), ...x.map(v => el("td", v.toFixed(2) + "×", v < 1 ? "slow" : ""))); document.querySelector("#unsure tbody").append(tr); }
+
+// 5. The table
 for (const [k, s, m, ...x] of table) { const tr = el("tr"); tr.append(el("td", NAMES[k]), el("td", s + "%"), el("td", m + "%"), ...x.map(v => el("td", v.toFixed(1) + "×", v < 1 ? "slow" : ""))); document.querySelector("#table tbody").append(tr); }

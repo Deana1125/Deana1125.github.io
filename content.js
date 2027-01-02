@@ -12,7 +12,7 @@ const SITE = {
   projects: [
     {
       name: "The easy words",
-      summary: "A big AI model does the same work for “the” as for the one clever word in a sentence. So which words really need it? Every word that a model 14 times smaller would have written too is faded: 72% of everything, nearly all of a typo fix, about half of a story. Letting the small one guess ahead made code about three times as fast and stories slower. You can also play against it and guess the next word.",
+      summary: "A big AI model does the same work for “the” as for the one clever word in a sentence. So which words really need it? Every word that a model 14 times smaller would have written too is faded: 72% of everything, nearly all of a typo fix, about half of a story. Letting the small one guess ahead made code about three times as fast and stories slower. Once it was allowed to stop when unsure, stories got faster too. You can also play against it and guess the next word.",
       stack: "Gemma 3 270M, 1B and 4B, PyTorch, plain JavaScript",
       image: "projects/easy-words.png",
       alt: "The opening of a short story. About half of the words are faded, the others are dark. One is selected: the big model wrote thing, the small one wanted curtain.",
