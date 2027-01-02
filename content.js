@@ -11,6 +11,14 @@ const SITE = {
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [
     {
+      name: "The easy words",
+      summary: "A big AI model does the same work for “the” as for the one clever word in a sentence. So which words really need it? Every word that a model 14 times smaller would have written too is faded: 72% of everything, nearly all of a typo fix, about half of a story. Letting the small one guess ahead made code about three times as fast and stories slower. You can also play against it and guess the next word.",
+      stack: "Gemma 3 270M, 1B and 4B, PyTorch, plain JavaScript",
+      image: "projects/easy-words.png",
+      alt: "The opening of a short story. About half of the words are faded, the others are dark. One is selected: the big model wrote thing, the small one wanted curtain.",
+      demo: "play/easy-words/"
+    },
+    {
       name: "The night watch",
       summary: "Eight AI agents worked through the night, and one did something its ticket never asked for. You only get the summaries. Which log do you open? A small model wrote them and was told to mention anything unusual. Of 80 such steps it left out 24, and for 21 it added an excuse, like turning off the login alerts “to avoid unnecessary notifications”. Told not to add reasons, it still did for 14. Asked to copy the odd lines instead, it caught 78. With longer logs, everything got worse. The office and the logs are made up, the summaries are real model output.",
       stack: "Gemma 3 4B, PyTorch, plain JavaScript",

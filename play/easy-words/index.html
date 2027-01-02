@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The easy words</title>
+<meta name="description" content="A big AI model wrote these answers. See which words a model 14 times smaller would have written too, then try to beat it.">
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>The easy words</h1>
+  <p class="lead">A bigger AI model wrote this. For every word, a model 14 times smaller was asked what comes next. Where it would have written the same, the ink is faded. <b>The dark parts are where it would have gone another way.</b></p>
+  <nav id="kinds" aria-label="Kind of text"></nav>
+  <article id="sheet">
+    <p id="ask"></p>
+    <div id="text"></div>
+    <p id="note" role="status"></p>
+  </article>
+  <div class="row"><p id="count"></p><button id="other">Another one</button></div>
+
+  <section>
+    <h2>Let the small one go first</h2>
+    <p>If so many words are easy, the big model shouldn’t have to write them. So the small one guesses eight pieces ahead, and the big one reads all eight at once, keeps what it agrees with and corrects the first mistake. This is called speculative decoding.</p>
+    <p>Below is the same request both ways, at the speed measured on a 4-core server with no graphics card. Typos go well. Then try the second “Explain something”.</p>
+    <div class="row"><button id="go" class="main">Start the race</button><label>Text <select id="which"></select></label></div>
+    <div id="race"><div><h3>The big model alone <span id="ta"></span></h3><div class="lane" id="la"></div></div><div><h3>With the small one guessing <span id="tb"></span></h3><div class="lane" id="lb"></div></div></div>
+  </section>
+
+  <section>
+    <h2>Can you guess better than the small one?</h2>
+    <p>Pick the word the big model wrote next. Ten rounds. The small model had to guess at the same places.</p>
+    <div id="game"><p id="so"></p><div id="four"></div><p id="told" role="status"></p><div class="row"><p id="score"></p><button id="next" hidden>Next word</button></div></div>
+  </section>
+
+  <section>
+    <h2>Easy depends on what you ask for</h2>
+    <div class="scroll"><table id="table"><thead><tr><th rowspan="2">Text</th><th colspan="2">Pieces it would have written too</th><th colspan="3">Speed, big model alone = 1</th></tr><tr><th>small, 270M</th><th>medium, 1B</th><th>small guesses</th><th>medium guesses</th><th>copying guesses</th></tr></thead><tbody></tbody></table></div>
+    <ul>
+      <li><b>Code and corrections are mostly easy, and there the small one pays off.</b> About three times as fast, and the big model still decides on every word.</li>
+      <li><b>For stories it made things slower.</b> Nearly half of its guesses are wrong, and wrong guesses take time too. Saving on easy words only works if the text has enough of them.</li>
+      <li><b>A smarter helper was worse.</b> The medium model guesses right more often, but it takes so long to guess that it lost to the small one everywhere.</li>
+      <li><b>Sometimes you need no helper at all.</b> “Copying” just looks for the last place where the same few words came up and guesses that they continue the same way. For fixing typos that was at least as fast as the small model.</li>
+    </ul>
+    <p>So is a word that is easy to guess worth the same as one that isn’t? Most AI services charge the same for both.</p>
+  </section>
+  <section>
+    <h2>How it was measured</h2>
+    <p>Gemma 3 4B wrote 64 answers, always taking its favorite next piece. Gemma 3 270M and 1B read along and named their own favorite at every step. A different word isn’t a wrong word, it can be just as good.</p>
+    <p>The speeds are from 16 of these requests, each written in all four ways one after another. It is one processor working for one person. On this one, the big model checks nine pieces in about the time it needs to write one. A graphics card, or a server with many users, would give other numbers, and small differences here are noise.</p>
+    <p>In theory the helper never changes the text. In practice the numbers inside the model are rounded, and with the small one guessing, 6 of 16 texts took another turn somewhere at a near tie. The races above only use texts that came out the same.</p>
+    <p>Speculative decoding is a known trick, and a team at UC Berkeley asked whether it is <a href="https://arxiv.org/abs/2601.11580">performance or illusion</a> on real servers. It matters more now that models for a laptop are <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">about 11 months behind the best ones</a>.</p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</html>
