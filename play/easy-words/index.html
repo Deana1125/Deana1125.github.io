@@ -37,6 +37,17 @@
   </section>
 
   <section>
+    <h2>Then more people show up</h2>
+    <p>So far the server worked for one person. A real one answers many people in the same run, and that is where the free time for checking guesses goes. This is the speed of the whole server with guessing, compared with the same server and the same people without it.</p>
+    <p id="key"><span class="k eight"></span> always eight <span class="k unsure"></span> stops below 70%. Left to right: people at once</p>
+    <div id="crowd"></div>
+    <p id="seat" role="status">Point at a number of people to see the speeds.</p>
+    <details><summary>The numbers as a table</summary><div class="scroll"><table id="seats"><thead><tr><th>Text</th><th>People at once</th><th>No guessing, pieces a second</th><th>Always eight</th><th>Stops below 70%</th></tr></thead><tbody></tbody></table></div></details>
+    <p>For one person, checking nine pieces takes the big model only a little longer than writing one. With 32 people it takes nearly four times as long, and now a wrong guess takes time from somebody else. Stories lose from about four people on, even with the 70% limit. That limit also helps less in a crowd, because everybody waits for the person whose model is still sure.</p>
+    <p>Typos still go about twice as fast with 32 people. So a busy server should probably look at what you are writing before it starts to guess.</p>
+  </section>
+
+  <section>
     <h2>Can you guess better than the small one?</h2>
     <p>Pick the word the big model wrote next. Ten rounds. The small model had to guess at the same places.</p>
     <div id="game"><p id="so"></p><div id="four"></div><p id="told" role="status"></p><div class="row"><p id="score"></p><button id="next" hidden>Next word</button></div></div>
@@ -56,8 +67,8 @@
   <section>
     <h2>How it was measured</h2>
     <p>Gemma 3 4B wrote 64 answers, always taking its favorite next piece. Gemma 3 270M and 1B read along and named their own favorite at every step. A different word isn’t a wrong word, it can be just as good.</p>
-    <p>The speeds in the last table are from 16 of these requests, each written in all four ways one after another. The races and the 70% limit are from a second round on a faster server, with 32 requests. The limit was chosen on the other 32, so it wasn’t picked to look good on these. It is one processor working for one person. On this one, the big model checks nine pieces in about the time it needs to write one. A graphics card, or a server with many users, would give other numbers, and small differences here are noise.</p>
-    <p>In theory the helper never changes the text. In practice the numbers inside the model are rounded, and with the small one guessing, about a third of the texts took another turn somewhere at a near tie. The races above only use texts that came out the same.</p>
+    <p>The speeds in the last table are from 16 of these requests, each written in all four ways one after another. The races and the 70% limit are from a second round on a faster server, with 32 requests. The limit was chosen on the other 32, so it wasn’t picked to look good on these. It is one processor, and except in the charts with many people, it works for one person. A graphics card would give other numbers, and small differences here are noise.</p>
+    <p>In the crowds, everybody asks for the same kind of text, starts at the same time, and the clock stops when the first answer is done or after 16 runs of the big model. With more than eight people, some ask the same thing. In theory the helper never changes the text. In practice the numbers inside the model are rounded, and with the small one guessing, about a third of the texts took another turn somewhere at a near tie. The races above only use texts that came out the same.</p>
     <p>Speculative decoding is a known trick, and a team at UC Berkeley asked whether it is <a href="https://arxiv.org/abs/2601.11580">performance or illusion</a> on real servers. It matters more now that models for a laptop are <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">about 11 months behind the best ones</a>.</p>
   </section>
 </main>

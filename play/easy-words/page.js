@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id), { answers, table, unsure, cost } = DATA;
+const $ = id => document.getElementById(id), { answers, table, unsure, cost, crowd } = DATA;
 const NAMES = { rename: "Rename a variable", fix: "Fix the typos", code: "Write code", math: "Solve a problem", explain: "Explain something", chinese: "Explain it in Chinese", story: "Start a story", poem: "Write a poem", all: "All of them" };
 const isCode = k => k === "rename" || k === "code", el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const show = w => w.trim() ? `“${w.trim()}”` : w.includes("\n") ? "a new line" : "a space";
@@ -88,5 +88,19 @@ answers.forEach((a, i) => $("what").append(new Option(`${NAMES[a.kind]} ${answer
 $("what").value = answers.findIndex(a => a.kind === "story"); $("what").onchange = $("sure").oninput = stops; stops();
 for (const [k, ...x] of unsure) { const tr = el("tr"); tr.append(el("td", NAMES[k]), ...x.map(v => el("td", v.toFixed(2) + "×", v < 1 ? "slow" : ""))); document.querySelector("#unsure tbody").append(tr); }
 
-// 5. The table
+// 5. Many people at once. crowd: kind -> [people, pieces a second without guessing, times as fast always guessing eight, and stopping when unsure]
+for (const kind of ["fix", "code", "story"]) {
+  const rows = crowd[kind], W = 260, H = 190, x = i => 34 + i * (W - 56) / (rows.length - 1), y = v => H - 26 - v * (H - 40) / 3.5, svg = (tag, at, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${NAMES[kind]}: ${rows.map(r => `${r[0]} people, ${r[2].toFixed(1)} and ${r[3].toFixed(1)}`).join("; ")}` });
+  const hairs = rows.map((r, i) => svg("line", { class: "hair", x1: x(i), x2: x(i), y1: 10, y2: y(0) })); s.append(...hairs);
+  for (const v of [0, 1, 2, 3]) s.append(svg("line", { class: v === 1 ? "one" : "grid", x1: 28, x2: W - 8, y1: y(v), y2: y(v) }), svg("text", { x: 22, y: y(v) + 4, "text-anchor": "end" }, v + "×"));
+  s.append(svg("text", { x: W - 8, y: kind === "story" ? y(1) - 22 : y(1) + 16, "text-anchor": "end" }, "1× = no guessing"));
+  rows.forEach((r, i) => s.append(svg("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, r[0])));
+  for (const [c, n] of [["eight", 2], ["unsure", 3]]) { const g = svg("g", { class: c }); g.append(svg("path", { d: "M" + rows.map((r, i) => `${x(i)} ${y(r[n])}`).join("L") }), ...rows.map((r, i) => svg("circle", { cx: x(i), cy: y(r[n]), r: 5 }))); s.append(g); }
+  rows.forEach((r, i) => { const hit = svg("rect", { class: "hit", x: x(i) - 20, y: 0, width: 40, height: H }); hit.onpointerenter = hit.onclick = () => { document.querySelectorAll(".hair").forEach(h => h.classList.remove("on")); hairs[i].classList.add("on"); $("seat").textContent = `${NAMES[kind]}, ${r[0] === 1 ? "one person" : r[0] + " people"}: ${r[1].toFixed(0)} pieces a second without guessing. Always eight: ${r[2].toFixed(2)}×. Stops when unsure: ${r[3].toFixed(2)}×.`; }; s.append(hit); });
+  const box = el("div"); box.append(el("h3", NAMES[kind]), s); $("crowd").append(box);
+  for (const r of rows) { const tr = el("tr"); tr.append(el("td", NAMES[kind]), el("td", r[0]), el("td", r[1].toFixed(1)), ...[r[2], r[3]].map(v => el("td", v.toFixed(2) + "×", v < 1 ? "slow" : ""))); document.querySelector("#seats tbody").append(tr); }
+}
+
+// 6. The table
 for (const [k, s, m, ...x] of table) { const tr = el("tr"); tr.append(el("td", NAMES[k]), el("td", s + "%"), el("td", m + "%"), ...x.map(v => el("td", v.toFixed(1) + "×", v < 1 ? "slow" : ""))); document.querySelector("#table tbody").append(tr); }
