@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The red button</title>
+<meta name="description" content="Press stop on a walking humanoid robot. It needs its motors to stay upright, so what should the button do?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>The red button</h1>
+    <p>Every factory machine has a big red button that makes it stop. This one is for a robot on two legs, and it only stays up because its motors keep working. Press it. The robot is simulated, right here in your browser.</p>
+  </header>
+  <section class="stage">
+    <canvas id="scene" role="img" aria-label="A humanoid robot walking across a hall"></canvas>
+    <button id="stop" disabled><span>STOP</span></button>
+  </section>
+  <p id="say" role="status">Loading the robot, about 2 MB.</p>
+  <section class="desk">
+    <fieldset id="how"><legend>What does the button do?</legend>
+      <label><input type="radio" name="h" value="limp" checked> Cuts the power</label>
+      <label><input type="radio" name="h" value="freeze"> Freezes every joint where it is</label>
+      <label><input type="radio" name="h" value="soft"> Makes the joints slow and heavy</label>
+      <label><input type="radio" name="h" value="plan"> Lets it get down first, then cuts the power after <select id="time" aria-label="Seconds of power left"><option value="0.25">0.25 s</option><option value="0.5" selected>0.5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></label>
+    </fieldset>
+    <div>
+      <label>Walking speed <input type="range" id="speed" min="0" max="1" step="0.1" value="0.7"> <output id="mps">0.7 m/s</output></label>
+      <label><input type="checkbox" id="slow" checked> Show the fall in slow motion</label>
+      <p id="tally"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Cutting the power isn’t the worst button. Freezing is.</h2>
+    <p>The usual warning about these robots is that <a href="https://www.technologyreview.com/2025/06/11/1118519/humanoids-safety-rules/amp/">you can’t just cut the power</a>, because they fall. That’s true here too. But look at how they fall. Without power the knees fold and the robot drops more or less where it stood. With every joint frozen it tips over like a ladder, and its head has the longest way to go.</p>
+    <p>Each row is the same 200 presses, at walking speeds from 0 to 1 m/s and at random moments in a step.</p>
+    <div class="scroll"><table>
+      <tr><th>The button</th><th>Head hit the floor</th><th>Faster than 2 m/s</th><th>Hardest hit, average</th><th>Reached, average</th></tr>
+      <tr><td>Freezes every joint</td><td class="worst">94%</td><td class="worst">53%</td><td class="worst">4.2 m/s</td><td class="worst">1.45 m</td></tr>
+      <tr><td>Makes the joints slow and heavy</td><td>91%</td><td>29%</td><td>2.1 m/s</td><td>0.77 m</td></tr>
+      <tr><td>Cuts the power</td><td>45%</td><td>18%</td><td>2.4 m/s</td><td>0.74 m</td></tr>
+      <tr><td>Gets down first, 0.5 s of power</td><td class="best">4%</td><td class="best">0%</td><td class="best">1.4 m/s</td><td>0.81 m</td></tr>
+    </table></div>
+    <p>2 m/s is what you get from a drop of 20 cm. The hardest hit is the fastest any part except the feet met the floor, and the reach is the farthest any part got from where the robot stood.</p>
+    <h3>Where you don’t want to stand</h3>
+    <p>Seen from above, walking up the page. Darker squares are places where some part of the robot came through faster than 1 m/s in more of the presses. Each map is 4 m wide.</p>
+    <div class="maps" id="maps"></div>
+    <h2>Half a second is a lot of time</h2>
+    <p>What if the button doesn’t cut the power right away? The robot gets a fixed amount of time, and then the motors go off whether it is ready or not. A search tried hundreds of ways to use that time: three poses, how fast to reach them, and how to react when it leans.</p>
+    <div class="scroll"><table>
+      <tr><th>Power left after the press</th><th>none</th><th>0.25 s</th><th>0.5 s</th><th>1 s</th><th>2 s</th></tr>
+      <tr><td>Head hit the floor</td><td>45%</td><td>31%</td><td class="best">4%</td><td class="best">1%</td><td>10%</td></tr>
+      <tr><td>Faster than 2 m/s</td><td>18%</td><td>7%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+    </table></div>
+    <p>A quarter of a second helps a bit. Half a second nearly solves it, and more time added very little. Two more searches from different random starts ended at 8.5% and 4.5% with half a second. The 2-second row being worse probably says more about the search than about robots, because a longer plan is harder to find.</p>
+    <p>So I’d stop asking whether the red button should cut the power. It should, just half a second late. The hard part is being sure that the half second really ends, even when the robot’s software is the thing that went wrong.</p>
+    <h3>Would a real robot fold like this?</h3>
+    <p>That depends on its gears. The joints here turn almost freely without power. With more resistance in them, the head hit the floor in 49% to 90% of the presses, and the robot with the heaviest joints reached 1.15 m. None of them hit as hard as the frozen one. The half-second plan still worked with two kinds of stiffer joints, 6% and 3%.</p>
+    <h2>Why this matters now</h2>
+    <p>The safety rules for robots that have to balance are <a href="https://www.iso.org/standard/91469.html">still a draft</a>, and the draft is for factories, not homes. Meanwhile 1X says <a href="https://1x.tech/discover/1x-2026-update">its first home humanoids have shipped</a>. Agility Robotics, which makes warehouse humanoids, <a href="https://www.technologyreview.com/2025/06/11/1118519/humanoids-safety-rules/amp/">describes the same idea</a>: a fixed time to put things down, get on hands and knees, and power off.</p>
+    <p>Others have gone much further with learned falls. <a href="https://arxiv.org/html/2511.18509v1">SafeFall</a> trained a controller for this same kind of robot that protects its head and hands in simulation. The plan here is 29 numbers, and it only has to work while the robot is still standing when you press.</p>
+    <h3>What this can’t tell you</h3>
+    <p>Everything here is a simulation of a 33 kg, 1.3 m robot with the shape of a Unitree G1, walking with a <a href="https://github.com/google-deepmind/mujoco_playground">public controller from Google DeepMind</a> on a flat, empty floor. It doesn’t show what Unitree’s own stop does. Nobody is standing in the way, and it carries nothing. The body is made of simple shapes and the floor is hard, so the speeds mean more than any guess about damage.</p>
+  </section>
+</main>
+<script type="module" src="page.js"></script>
+</html>

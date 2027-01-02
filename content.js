@@ -11,6 +11,14 @@ const SITE = {
   // { name, summary, stack, image: "projects/<slug>.png", alt, demo: "play/<slug>/" or https url, code: https url }
   projects: [
     {
+      name: "The red button",
+      summary: "Every factory machine has a big red button that makes it stop. Press it on a walking humanoid robot and the robot falls over. So what should the button do? Cutting the power turned out not to be the worst idea. Freezing every joint was: the robot tipped over like a ladder and its head hit the floor in 94% of 200 presses, against 45% without power. Giving it half a second to get down before the power goes off brought that to 4%. The robot is simulated and walks in your browser, with the button next to it.",
+      stack: "MuJoCo, Python, WebAssembly, three.js",
+      image: "projects/the-red-button.png",
+      alt: "A humanoid robot tipping over in an empty hall, with a yellow circle on the floor for how far it reaches and a large red stop button.",
+      demo: "play/the-red-button/"
+    },
+    {
       name: "The easy words",
       summary: "A big AI model does the same work for “the” as for the one clever word in a sentence. So which words really need it? Every word that a model 14 times smaller would have written too is faded: 72% of everything, nearly all of a typo fix, about half of a story. Letting the small one guess ahead made code about three times as fast and stories slower. Once it was allowed to stop when unsure, stories got faster too. Then 32 people asked at the same time, and for stories guessing made the server slower again. You can also play against it and guess the next word.",
       stack: "Gemma 3 270M, 1B and 4B, PyTorch, plain JavaScript",

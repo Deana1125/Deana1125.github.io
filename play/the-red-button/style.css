@@ -1,0 +1,20 @@
+:root { --ink: #23262b; --soft: #62666d; --paper: #f6f6f3; --line: #d3d3cc; --hall: #dfe2e1; --stop: #d0271d; --tape: #e9b000; --calm: #2c6e63 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 system-ui, sans-serif }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px } h2 { font-size: 1.35rem; line-height: 1.25; margin: 48px 0 8px } h3 { font-size: 1rem; margin: 24px 0 8px }
+p { margin: 0 0 12px; max-width: 68ch } a { color: var(--calm) }
+.stage { position: relative } #scene { display: block; width: 100%; aspect-ratio: 16 / 8; border-radius: 6px; background: var(--hall) }
+#stop { position: absolute; right: 24px; bottom: 24px; width: 132px; height: 132px; border: 10px solid var(--tape); border-radius: 50%; background: var(--stop); color: #fff; font: 700 1.3rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 7px 0 #b78a00, 0 12px 18px #0004; touch-action: manipulation }
+#stop:active, #stop.down { transform: translateY(6px); box-shadow: 0 1px 0 #b78a00 } #stop.down { background: #8f1a13; font-size: 1rem } #stop:disabled { opacity: .5; cursor: default }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+#say { min-height: 3.1em; margin: 14px 0; font-weight: 600 }
+.desk { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px 40px }
+fieldset { border: 0; padding: 0; margin: 0 } legend { font-weight: 600; padding: 0; margin-bottom: 4px } label { display: block; padding: 5px 0 } fieldset label { padding-left: 26px; text-indent: -26px }
+input { accent-color: var(--calm) } input[type=range] { vertical-align: middle } select { font: inherit; text-indent: 0; padding: 2px 4px; border: 1px solid var(--ink); border-radius: 5px; background: var(--paper); color: inherit }
+#tally { color: var(--soft); font-size: .95rem }
+.scroll { overflow-x: auto } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 8px 0 16px }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line) } th:first-child, td:first-child { text-align: left; padding-left: 0 } th { font-weight: 600; font-size: .9rem; vertical-align: bottom }
+.worst { color: var(--stop); font-weight: 700 } .best { color: var(--calm); font-weight: 700 }
+.maps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 12px 0 } figure { margin: 0 } .maps canvas { width: 100%; aspect-ratio: 1; border-radius: 4px; background: #eceeec; display: block } figcaption { font-size: .9rem; margin-top: 6px }
+@media (max-width: 640px) { .desk { grid-template-columns: 1fr } .maps { grid-template-columns: 1fr 1fr } main { padding-top: 20px } .stage { margin: 0 -20px } #scene { aspect-ratio: 1; border-radius: 0 } #stop { width: 108px; height: 108px; right: 16px; bottom: 16px; font-size: 1.1rem } }
